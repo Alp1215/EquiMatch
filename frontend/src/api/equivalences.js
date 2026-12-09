@@ -3,6 +3,7 @@
 // and Alptuğ (EDU-65) and change only this file if they differ.
 import { apiFetch, USE_MOCK } from './client.js';
 import * as mock from './mockData.js';
+import { matchesQuery, recordSearchFields } from '../utils/search.js';
 
 const delay = (ms = 200) => new Promise((r) => setTimeout(r, ms));
 
@@ -38,22 +39,18 @@ export async function getOstimCourses() {
 export async function searchEquivalences({ q, universityId, department, decision }) {
   if (USE_MOCK) {
     await delay();
-    const text = (q || '').trim().toLowerCase();
     return mock.equivalences
       .map(toRecord)
       .filter((r) => !universityId || String(r.universityId) === String(universityId))
       .filter((r) => !department || r.department === department)
       .filter((r) => !decision || r.decision === decision)
-      .filter((r) => {
-        if (!text) return true;
-        // partial match on host or OSTİM course name/code ("data min" finds "Data Mining")
-        return [r.hostCourseName, r.hostCourseCode, r.ostimCourse?.name, r.ostimCourse?.code]
-          .filter(Boolean)
-          .some((field) => field.toLowerCase().includes(text));
-      });
+      // partial match on host or OSTİM course name/code ("data min" finds "Data Mining")
+      .filter((r) => matchesQuery(q, recordSearchFields(r)))
+      // newest academic year first
+      .sort((a, b) => b.academicYear.localeCompare(a.academicYear) || b.id - a.id);
   }
   const params = new URLSearchParams();
-  if (q) params.set('q', q);
+  if (q?.trim()) params.set('q', q.trim());
   if (universityId) params.set('university_id', universityId);
   if (department) params.set('department', department);
   if (decision) params.set('decision', decision);
