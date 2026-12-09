@@ -1,0 +1,452 @@
+[
+  {
+    "id": 1,
+    "university_id": 1,
+    "code": "CENG 109",
+    "name": "Programming and Computation I",
+    "ects": 6,
+    "description": "Computational problem solving using variables, expressions, control flow, arrays, functions, recursion, pseudocode and introductory object-oriented concepts.",
+    "learning_outcomes": "Design programs and algorithms; solve engineering problems; use modern tools; collaborate and manage teamwork."
+  },
+  {
+    "id": 2,
+    "university_id": 1,
+    "code": "CENG 110",
+    "name": "Programming and Computation II",
+    "ects": 4,
+    "description": "Advanced programming: modularity, recursion, trees, graphs, hash tables, searching, sorting and resource efficiency.",
+    "learning_outcomes": "Develop maintainable programs; apply advanced data structures and improve algorithm efficiency."
+  },
+  {
+    "id": 3,
+    "university_id": 1,
+    "code": "SENG 116",
+    "name": "Object Oriented Programming",
+    "ects": 4,
+    "description": "Object-oriented design using classes, inheritance, abstraction, polymorphism, encapsulation and design patterns.",
+    "learning_outcomes": "Design class hierarchies and build reusable, modular software."
+  },
+  {
+    "id": 4,
+    "university_id": 1,
+    "code": "CENG 213",
+    "name": "Discrete Computing Structures",
+    "ects": 6,
+    "description": "Logic, sets, relations, functions, counting, graphs, trees, recursion and finite-state machines.",
+    "learning_outcomes": "Apply proofs and discrete models to computational problems and algorithm analysis."
+  },
+  {
+    "id": 5,
+    "university_id": 1,
+    "code": "SENG 207",
+    "name": "Human-Computer Interaction",
+    "ects": 4,
+    "description": "User-centered interface design, cognition, usability, requirements gathering, prototyping and usability evaluation.",
+    "learning_outcomes": "Design accessible interfaces; build prototypes and evaluate usability."
+  },
+  {
+    "id": 6,
+    "university_id": 1,
+    "code": "CENG 205",
+    "name": "Data Structures and Algorithms",
+    "ects": 6,
+    "description": "Arrays, linked lists, stacks, queues, binary trees, AVL trees, heaps, hashing, searching, sorting and graph traversal.",
+    "learning_outcomes": "Apply hashing and graph traversal; design and analyze data structures and algorithms."
+  },
+  {
+    "id": 7,
+    "university_id": 1,
+    "code": "SENG 305",
+    "name": "Formal Languages and Automata",
+    "ects": 7,
+    "description": "Regular languages, finite automata, context-free grammars, pushdown automata, Turing machines and undecidability.",
+    "learning_outcomes": "Model computational problems and reason about computability using formal languages."
+  },
+  {
+    "id": 8,
+    "university_id": 1,
+    "code": "SENG 202",
+    "name": "Introduction to Database Systems",
+    "ects": 6,
+    "description": "Relational databases, SQL, ER modeling, relational algebra, normalization, transactions and indexing.",
+    "learning_outcomes": "Model entities and relationships; design databases from requirements and apply normalization."
+  },
+  {
+    "id": 9,
+    "university_id": 1,
+    "code": "SENG 204",
+    "name": "Software Engineering",
+    "ects": 6,
+    "description": "Software lifecycle processes, requirements, system modeling, architecture, implementation, testing, evolution and agile methods.",
+    "learning_outcomes": "Explain software processes and apply requirements analysis, modeling, design and testing."
+  },
+  {
+    "id": 10,
+    "university_id": 1,
+    "code": "CENG 303",
+    "name": "Operating Systems Design and Construction",
+    "ects": 8,
+    "description": "Operating system architecture, process and thread management, concurrency, CPU scheduling, synchronization and deadlocks.",
+    "learning_outcomes": "Understand operating-system services; design computing infrastructure and concurrent applications."
+  },
+  {
+    "id": 11,
+    "university_id": 1,
+    "code": "SENG 320",
+    "name": "Software Project Management",
+    "ects": 7,
+    "description": "Scope, schedule, cost, resources, risk, quality, agile project management, Scrum and Jira.",
+    "learning_outcomes": "Analyze project problems, use decision-making techniques, collaborate and present project results."
+  },
+  {
+    "id": 12,
+    "university_id": 1,
+    "code": "SENG 312",
+    "name": "Data Mining",
+    "ects": 6,
+    "description": "Data preparation, association rules, classification, clustering, anomaly detection, dimensionality reduction and performance assessment.",
+    "learning_outcomes": "Apply mining algorithms and evaluate models on datasets."
+  },
+  {
+    "id": 13,
+    "university_id": 1,
+    "code": "SENG 324",
+    "name": "New Trends in Software Engineering",
+    "ects": 6,
+    "description": "AI, cloud, microservices, DevOps, CI/CD, IoT, blockchain, test automation, cybersecurity and sustainable software.",
+    "learning_outcomes": "Integrate emerging technologies; assess microservices and DevOps; understand sustainable development and modern testing."
+  },
+  {
+    "id": 14,
+    "university_id": 1,
+    "code": "CENG 207",
+    "name": "Digital Design I",
+    "ects": 5,
+    "description": "Number systems, Boolean logic, combinational and sequential circuits, Verilog, programmable devices and converters.",
+    "learning_outcomes": "Analyze logic circuits; troubleshoot errors; design circuits and counters."
+  },
+  {
+    "id": 15,
+    "university_id": 1,
+    "code": "CENG 309",
+    "name": "Introduction to Computer Architecture",
+    "ects": 7,
+    "description": "Instruction sets, datapaths, control units, pipelining, memory hierarchy, I/O, parallelism and performance.",
+    "learning_outcomes": "Understand computer organization and hardware-software interaction; examine architecture and performance trade-offs."
+  },
+  {
+    "id": 16,
+    "university_id": 1,
+    "code": "SENG 455",
+    "name": "Machine Learning",
+    "ects": 5,
+    "description": "Regression, classification, clustering, decision trees, support vector machines, nearest neighbors and model evaluation.",
+    "learning_outcomes": "Choose and apply models to datasets; evaluate performance; improve models and compare tree-based methods."
+  },
+  {
+    "id": 17,
+    "university_id": 1,
+    "code": "MATH 301",
+    "name": "Numerical Methods and Scientific Computing",
+    "ects": 5,
+    "description": "Numerical root finding, linear systems, interpolation, integration, differentiation, ODEs, PDEs and error analysis.",
+    "learning_outcomes": "Select, compare and implement numerical techniques for engineering problems."
+  },
+  {
+    "id": 18,
+    "university_id": 1,
+    "code": "MATH 201",
+    "name": "Linear Algebra with Engineering Applications",
+    "ects": 4,
+    "description": "Linear systems, matrices, determinants, vector spaces, eigenvalues, eigenvectors, diagonalization and orthogonality.",
+    "learning_outcomes": null
+  },
+  {
+    "id": 19,
+    "university_id": 1,
+    "code": "MATH 204",
+    "name": "Probability and Statistics for Engineers",
+    "ects": 5,
+    "description": "Random variables, probability distributions, estimation, hypothesis tests, regression and sampling.",
+    "learning_outcomes": null
+  },
+  {
+    "id": 20,
+    "university_id": 1,
+    "code": "MATH 202",
+    "name": "Differential Equations",
+    "ects": 5,
+    "description": "First-order and linear differential equations, series solutions, Laplace transforms, systems, boundary problems and Fourier series.",
+    "learning_outcomes": null
+  },
+  {
+    "id": 21,
+    "university_id": 1,
+    "code": "SENG 358",
+    "name": "Web Programming",
+    "ects": 5,
+    "description": "HTML, CSS, JavaScript, backend frameworks, REST APIs, authentication, databases and deployment.",
+    "learning_outcomes": "Build responsive full-stack web applications."
+  },
+  {
+    "id": 22,
+    "university_id": 1,
+    "code": "SENG 360",
+    "name": "System Programming",
+    "ects": 5,
+    "description": "System calls, memory, processes, threads, file I/O, IPC, shell scripting and C/C++ on Unix/Linux.",
+    "learning_outcomes": "Write programs that interact with operating-system services."
+  },
+  {
+    "id": 23,
+    "university_id": 1,
+    "code": "SENG 366",
+    "name": "Natural Language Processing",
+    "ects": 5,
+    "description": "Tokenization, tagging, parsing, sentiment, language models, translation and information extraction.",
+    "learning_outcomes": "Apply NLP libraries to practical language datasets."
+  },
+  {
+    "id": 24,
+    "university_id": 1,
+    "code": "SENG 419",
+    "name": "Introduction to Data Science",
+    "ects": 5,
+    "description": "Data collection, cleaning, exploratory analysis, statistical modeling, machine learning and visualization.",
+    "learning_outcomes": "Extract insights and build predictive models using Python tools."
+  },
+  {
+    "id": 25,
+    "university_id": 1,
+    "code": "SENG 439",
+    "name": "Deep Learning",
+    "ects": 5,
+    "description": "CNNs, RNNs, autoencoders, GANs, transfer learning and deep learning frameworks.",
+    "learning_outcomes": "Build models for visual, language and generative applications."
+  },
+  {
+    "id": 26,
+    "university_id": 1,
+    "code": "SENG 473",
+    "name": "Information Security",
+    "ects": 5,
+    "description": "Cryptography, access control, network protection, malware, risk management and secure coding.",
+    "learning_outcomes": "Identify vulnerabilities and apply security policies and incident response techniques."
+  },
+  {
+    "id": 27,
+    "university_id": 2,
+    "code": "E084",
+    "name": "Artificial intelligence",
+    "ects": 5,
+    "description": "AI models, neural networks, genetic algorithms, decision trees, fuzzy logic and optimization.",
+    "learning_outcomes": "Choose AI techniques suited to applications."
+  },
+  {
+    "id": 28,
+    "university_id": 2,
+    "code": "E008",
+    "name": "C programming",
+    "ects": 3,
+    "description": "C data types, branching, loops, arrays, pointers, structures, functions, allocation and file handling.",
+    "learning_outcomes": "Use fundamental C programming features."
+  },
+  {
+    "id": 29,
+    "university_id": 2,
+    "code": "E015",
+    "name": "Computer networks",
+    "ects": 5,
+    "description": "Network layering, Ethernet, wireless communication, IP routing, TCP/UDP, application protocols and VPNs.",
+    "learning_outcomes": "Explain network protocols and basic administration."
+  },
+  {
+    "id": 30,
+    "university_id": 2,
+    "code": "E018",
+    "name": "Databases fundamentals",
+    "ects": 5,
+    "description": "ER modeling, relational schemas, SQL constraints, queries, joins, aggregation and procedural SQL.",
+    "learning_outcomes": "Design relational databases and perform SQL operations."
+  },
+  {
+    "id": 31,
+    "university_id": 2,
+    "code": "E073",
+    "name": "Fundamentals of algorithms",
+    "ects": 5,
+    "description": "Python data structures, algorithm design, searching, sorting, string matching and partition problems.",
+    "learning_outcomes": "Implement algorithms to solve computational problems."
+  },
+  {
+    "id": 32,
+    "university_id": 2,
+    "code": "E089",
+    "name": "Introduction to Operating Systems",
+    "ects": 5,
+    "description": "Processes, threads, memory, storage, Linux permissions, shell, pipes and Makefiles.",
+    "learning_outcomes": "Explain OS architecture and perform Linux tasks."
+  },
+  {
+    "id": 33,
+    "university_id": 2,
+    "code": "E040",
+    "name": "Object programming in C++",
+    "ects": 5,
+    "description": "C++ classes, constructors, encapsulation, inheritance, overloading, virtual methods and memory allocation.",
+    "learning_outcomes": "Apply object-oriented C++ techniques."
+  },
+  {
+    "id": 34,
+    "university_id": 2,
+    "code": "E051",
+    "name": "Software engineering",
+    "ects": 4,
+    "description": "Requirements analysis, ER diagrams, BPMN, UML, patterns and model-driven engineering.",
+    "learning_outcomes": "Apply software design standards and methods."
+  },
+  {
+    "id": 35,
+    "university_id": 3,
+    "code": "IS-FCS-00042W",
+    "name": "Database Security",
+    "ects": 5,
+    "description": "Database protection in Oracle, authentication, user accounts, privileges, roles, views, PL/SQL security, row-level permissions and data protection policies.",
+    "learning_outcomes": "Explain security principles and regulations; assess database vulnerabilities; secure code and records against unauthorized access."
+  },
+  {
+    "id": 36,
+    "university_id": 3,
+    "code": "IS-FCS-00039W",
+    "name": "Linux Administration",
+    "ects": 5,
+    "description": "Linux command line, filesystem operations, user and group accounts, permissions, services, process monitoring, logs, networking, SSH and package management.",
+    "learning_outcomes": "Explain Linux architecture; use administration utilities; resolve routine system problems; implement basic operating system security."
+  },
+  {
+    "id": 37,
+    "university_id": 3,
+    "code": "IS-FCS-00038W",
+    "name": "Human-Computer Interaction",
+    "ects": 5,
+    "description": "User experience principles, interface history, text and speech interfaces, GUI design, MVC, touch interaction, virtual reality and wireframing.",
+    "learning_outcomes": "Select and build user interfaces; choose suitable interaction technologies; balance ergonomics and user expectations against technical constraints."
+  },
+  {
+    "id": 38,
+    "university_id": 3,
+    "code": "IS-FCS-00037W",
+    "name": "Mobile Systems",
+    "ects": 5,
+    "description": "Android and iOS architectures, application lifecycle, interface components, resources, sensors, memory, storage, networking and mobile development environments.",
+    "learning_outcomes": "Explain mobile OS architecture; use device capabilities and development techniques to implement mobile applications."
+  },
+  {
+    "id": 39,
+    "university_id": 3,
+    "code": "IS-FCS-00010W",
+    "name": "Computer Graphics",
+    "ects": 3,
+    "description": "Color models, raster images, filtering, geometric modeling, Bézier curves, transformations, mathematical morphology and JPEG compression.",
+    "learning_outcomes": "Explain digital image representation; implement graphics algorithms using libraries; present experimental results visually."
+  },
+  {
+    "id": 40,
+    "university_id": 3,
+    "code": "IS-FCS-00014S",
+    "name": "Software Engineering",
+    "ects": 5,
+    "description": "Software lifecycle models, requirements, UML and CASE tools, system design, testing, quality, documentation, deployment, maintenance and project risk.",
+    "learning_outcomes": "Plan and design information systems; estimate project work; organize testing and deployment; produce project documentation and collaborate."
+  },
+  {
+    "id": 41,
+    "university_id": 3,
+    "code": "IS-FCS-00012S",
+    "name": "Object Oriented Programming",
+    "ects": 5,
+    "description": "C# classes and objects, encapsulation, composition, inheritance, polymorphism, interfaces, exceptions, generics and class diagram design.",
+    "learning_outcomes": "Explain OOP techniques; design class relationships; implement and test object-oriented programs."
+  },
+  {
+    "id": 42,
+    "university_id": 3,
+    "code": "IS-FCS-00011W",
+    "name": "Computer Organization and Architecture",
+    "ects": 5,
+    "description": "Processor architecture, machine instructions, assembly programming, CISC/RISC, pipelining, caches, virtual memory, I/O and microcontroller laboratories.",
+    "learning_outcomes": "Explain system organization; evaluate architectural performance; design simple systems; develop assembly programs and use technical documentation."
+  },
+  {
+    "id": 43,
+    "university_id": 4,
+    "code": "9119-850-1103-00-26",
+    "name": "Programming Fundamentals",
+    "ects": 6,
+    "description": "Python basics, types and variables, control flow, functions, collections, introductory OOP and graphical interfaces with Gradio.",
+    "learning_outcomes": "Design algorithms for small or medium problems; implement Python functions, work with data structures and develop graphical interfaces."
+  },
+  {
+    "id": 44,
+    "university_id": 4,
+    "code": "9119-850-1202-00-25",
+    "name": "Software Engineering",
+    "ects": 6,
+    "description": "Software engineering foundations, requirements, development methodologies, project tools, system modeling, CASE and UML structural and behavioral diagrams.",
+    "learning_outcomes": "Describe requirements and development processes; compare methodologies; produce UML models and use modeling tools."
+  },
+  {
+    "id": 45,
+    "university_id": 4,
+    "code": "9119-850-1205-00-25",
+    "name": "Imperative Programming",
+    "ects": 6,
+    "description": "C programming, conditions, loops, functions, arrays, strings, pointers, file operations, structures, unions, enums, dynamic allocation and modularity.",
+    "learning_outcomes": "Construct C algorithms; organize programs into functions and modules; manipulate arrays, pointers, structures, dynamic memory and files."
+  },
+  {
+    "id": 46,
+    "university_id": 4,
+    "code": "9119-850-2101-00-26",
+    "name": "Databases",
+    "ects": 6,
+    "description": "Database development, DBMS architecture, relational modeling, normalization, relational algebra, MySQL SQL and document-oriented MongoDB databases.",
+    "learning_outcomes": "Design normalized schemas; use SQL for data definition and retrieval; compare relational and NoSQL models; implement MongoDB CRUD and indexes."
+  },
+  {
+    "id": 47,
+    "university_id": 4,
+    "code": "9119-850-2103-00-26",
+    "name": "Object Oriented Programming",
+    "ects": 6,
+    "description": "Object-oriented design with UML and C++; classes, associations, templates, standard libraries, inheritance, dynamic allocation and file operations.",
+    "learning_outcomes": "Apply encapsulation, inheritance and polymorphism; construct UML models; implement class hierarchies and manage object lifetimes and collections."
+  },
+  {
+    "id": 48,
+    "university_id": 4,
+    "code": "9119-850-2104-00-26",
+    "name": "Computer Networks I",
+    "ects": 6,
+    "description": "Network models, Ethernet, IPv4 and IPv6, routing, transport and application layers, switches, VLANs, redundant links and network security.",
+    "learning_outcomes": "Explain addressing and protocols; configure routers and switches; build and secure small networks; use VLANs, STP and EtherChannel."
+  },
+  {
+    "id": 49,
+    "university_id": 4,
+    "code": "9119-850-2105-00-26",
+    "name": "Operating Systems",
+    "ects": 6,
+    "description": "OS design, processes, threads, scheduling, synchronization, physical and virtual memory, file systems, Linux and system calls.",
+    "learning_outcomes": "Explain resource management; compare scheduling algorithms; apply synchronization mechanisms; use system calls for processes, memory and files."
+  },
+  {
+    "id": 50,
+    "university_id": 4,
+    "code": "9119-850-2201-00-25",
+    "name": "Algorithms and Data Structures",
+    "ects": 6,
+    "description": "Java collections, algorithm efficiency and Big-O, abstract data types, linked lists, stacks, queues, maps, binary search trees and heaps.",
+    "learning_outcomes": "Evaluate algorithm performance; design and implement data structures and iterators; use Java collections and abstract data types."
+  }
+]

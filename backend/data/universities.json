@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "name": "OSTİM Technical University",
+    "country": "Turkey",
+    "is_home": true
+  },
+  {
+    "id": 2,
+    "name": "Lublin University of Technology",
+    "country": "Poland",
+    "is_home": false
+  },
+  {
+    "id": 3,
+    "name": "Bialystok University of Technology",
+    "country": "Poland",
+    "is_home": false
+  },
+  {
+    "id": 4,
+    "name": "Universidade Politecnica de Braganca",
+    "country": "Portugal",
+    "is_home": false
+  }
+]
