@@ -61,9 +61,7 @@ export async function searchEquivalences({ q, universityId, department, decision
 export async function createEquivalence(record) {
   if (USE_MOCK) {
     await delay();
-    const created = { ...record, id: mock.equivalences.length + 1 };
-    mock.equivalences.push(created);
-    return toRecord(created);
+    return toRecord(mock.addEquivalence(record));
   }
   return apiFetch('/api/equivalences', { method: 'POST', body: JSON.stringify(record) });
 }
