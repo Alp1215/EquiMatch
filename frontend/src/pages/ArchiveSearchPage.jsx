@@ -91,14 +91,14 @@ export default function ArchiveSearchPage() {
               onChange={set('universityId')}
             />
           </Grid.Col>
-          <Grid.Col span={{ base: 12, sm: 6, md: 2 }}>
+          <Grid.Col span={{ base: 12, sm: 6, md: 'auto' }}>
             <Select label="Department" placeholder="Any" clearable data={departments} value={filters.department} onChange={set('department')} />
           </Grid.Col>
-          <Grid.Col span={{ base: 12, sm: 6, md: 2 }}>
+          <Grid.Col span={{ base: 12, sm: 6, md: 'auto' }}>
             <Select label="Decision" placeholder="Any" clearable data={DECISIONS} value={filters.decision} onChange={set('decision')} />
           </Grid.Col>
-          <Grid.Col span={{ base: 12, sm: 6, md: 2 }}>
-            <Group gap="xs" grow>
+          <Grid.Col span={{ base: 12, md: 'content' }}>
+            <Group gap="xs" wrap="nowrap">
               <Button type="submit" loading={loading}>Search</Button>
               <Button variant="default" onClick={clear} disabled={!hasFilters && !filters.q}>Clear</Button>
             </Group>
@@ -157,12 +157,12 @@ export default function ArchiveSearchPage() {
                     <Table.Td>{r.hostEcts}</Table.Td>
                     <Table.Td>{r.ostimCourse ? `${r.ostimCourse.code} – ${r.ostimCourse.name}` : '–'}</Table.Td>
                     <Table.Td>{r.ostimCourse?.ects ?? '–'}</Table.Td>
-                    <Table.Td>
+                    <Table.Td style={{ whiteSpace: 'nowrap' }}>
                       <Badge color={r.decision === 'approved' ? 'green' : 'red'} variant="light">
                         {DECISION_LABEL[r.decision] ?? r.decision}
                       </Badge>
                     </Table.Td>
-                    <Table.Td>{r.academicYear}</Table.Td>
+                    <Table.Td style={{ whiteSpace: 'nowrap' }}>{r.academicYear}</Table.Td>
                   </Table.Tr>
                 ))}
               </Table.Tbody>
