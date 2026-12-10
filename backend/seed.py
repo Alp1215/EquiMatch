@@ -1,9 +1,17 @@
 
+
 import json
 from pathlib import Path
+from datetime import datetime
 
 from database import SessionLocal
-from models import University, Course, EquivalenceDecision
+from models import (
+    University,
+    Course,
+    EquivalenceDecision,
+    EquivalenceRequest,
+    RequestPair
+)
 
 
 DATA_DIR = Path(__file__).resolve().parent / "data"
@@ -19,10 +27,22 @@ def seed():
     courses = load_json("courses.json")
     decisions = load_json("equivalence_decisions.json")
 
+    # Validate archive records
+    for decision in decisions:
+        if decision["status"] not in ("approved", "rejected"):
+            raise ValueError("Invalid archive decision status.")
+
+        if decision.get("created_at"):
+            decision["created_at"] = datetime.fromisoformat(
+                decision["created_at"]
+            )
+
     db = SessionLocal()
 
     try:
-        # Clear existing data
+        # Clear existing data in dependency order
+        db.query(RequestPair).delete()
+        db.query(EquivalenceRequest).delete()
         db.query(EquivalenceDecision).delete()
         db.query(Course).delete()
         db.query(University).delete()
@@ -39,16 +59,20 @@ def seed():
 
         db.flush()
 
-        # Insert equivalence decisions
+        # Insert historical equivalence decisions
         for decision in decisions:
             db.add(EquivalenceDecision(**decision))
 
         db.commit()
-        print("Database seeded successfully.")
 
-    except Exception as error:
+        print("Database seeded successfully.")
+        print(f"Universities: {len(universities)}")
+        print(f"Courses: {len(courses)}")
+        print(f"Equivalence decisions: {len(decisions)}")
+
+    except Exception:
         db.rollback()
-        raise error
+        raise
 
     finally:
         db.close()
