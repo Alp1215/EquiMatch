@@ -1,4 +1,4 @@
-# Ortam değişkenleri (şifreler asla GitHub'a gitmemeli)
+# Environment variables (never commit secrets to GitHub)
 .env
 .env.local
 
@@ -15,8 +15,9 @@ dist/
 build/
 .next/
 
-# IDE & Sistem dosyaları
+# IDE & OS files
 .vscode/
 .idea/
 .DS_Store
-Thumbs.db*.pyc
+Thumbs.db
+*.pyc
