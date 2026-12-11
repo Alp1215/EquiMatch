@@ -16,7 +16,7 @@ const LOW_SIMILARITY = 0.1;
 
 function similarityLabel(score) {
   if (score < LOW_SIMILARITY) return { label: 'Low similarity', color: 'gray' };
-  if (score >= 0.5) return { label: 'Strong match', color: 'green' };
+  if (score >= 0.2) return { label: 'Strong match', color: 'green' };
   return { label: 'Possible match', color: 'blue' };
 }
 
