@@ -1,0 +1,163 @@
+// EDU-64: AI suggestion results page (story EDU-21).
+// The student enters a partner university course; the page shows the 3 most similar
+// OSTİM courses with a similarity score and a side-by-side comparison (PO decision in EDU-38:
+// this screen also serves as the course comparison screen).
+// Suggestions are advisory only; the coordinator makes the final decision.
+import { useState } from 'react';
+import {
+  Alert, Badge, Button, Card, Container, Grid, Group, NumberInput, Paper, Progress,
+  Spoiler, Stack, Text, TextInput, Textarea, Title,
+} from '@mantine/core';
+import { useForm } from '@mantine/form';
+import { getAiSuggestions } from '../api/ai.js';
+
+// Below this score a suggestion is shown as "low similarity" (review note on EDU-62).
+const LOW_SIMILARITY = 0.1;
+
+function similarityLabel(score) {
+  if (score < LOW_SIMILARITY) return { label: 'Low similarity', color: 'gray' };
+  if (score >= 0.2) return { label: 'Strong match', color: 'green' };
+  return { label: 'Possible match', color: 'blue' };
+}
+
+function SuggestionCard({ rank, suggestion, hostCourse }) {
+  const { ostimCourse, similarity } = suggestion;
+  const percent = Math.round(similarity * 100);
+  const { label, color } = similarityLabel(similarity);
+  const low = similarity < LOW_SIMILARITY;
+  const ectsDiff =
+    hostCourse.hostEcts && ostimCourse.ects != null ? Number(hostCourse.hostEcts) - Number(ostimCourse.ects) : null;
+
+  return (
+    <Card withBorder radius="md" padding="lg" opacity={low ? 0.6 : 1}>
+      <Group justify="space-between" mb="xs" wrap="nowrap">
+        <Text fw={600}>
+          {rank}. {ostimCourse.code} – {ostimCourse.name}
+        </Text>
+        <Badge color={color} variant="light">{label}</Badge>
+      </Group>
+
+      <Group gap="xs" mb="md" wrap="nowrap">
+        <Progress value={percent} color={color} style={{ flex: 1 }} aria-label={`Similarity ${percent}%`} />
+        <Text size="sm" fw={600} w={48} ta="right">{percent}%</Text>
+      </Group>
+
+      <Grid>
+        <Grid.Col span={{ base: 12, sm: 6 }}>
+          <Text size="xs" c="dimmed" tt="uppercase">Partner course</Text>
+          <Text size="sm" fw={500}>{hostCourse.hostCourseName}</Text>
+          {hostCourse.hostEcts ? <Text size="sm">{hostCourse.hostEcts} ECTS</Text> : null}
+          <Spoiler maxHeight={60} showLabel="Show more" hideLabel="Show less">
+            <Text size="sm" c="dimmed">{hostCourse.description}</Text>
+          </Spoiler>
+        </Grid.Col>
+        <Grid.Col span={{ base: 12, sm: 6 }}>
+          <Text size="xs" c="dimmed" tt="uppercase">OSTİM course</Text>
+          <Text size="sm" fw={500}>{ostimCourse.name}</Text>
+          {ostimCourse.ects != null ? <Text size="sm">{ostimCourse.ects} ECTS</Text> : null}
+          {ostimCourse.description ? (
+            <Spoiler maxHeight={60} showLabel="Show more" hideLabel="Show less">
+              <Text size="sm" c="dimmed">{ostimCourse.description}</Text>
+            </Spoiler>
+          ) : null}
+        </Grid.Col>
+      </Grid>
+
+      {ectsDiff !== null && ectsDiff !== 0 ? (
+        <Text size="sm" c="orange" mt="sm">
+          ECTS difference: {ectsDiff > 0 ? '+' : ''}{ectsDiff} (partner vs OSTİM)
+        </Text>
+      ) : null}
+
+      {/* EDU-70 (Hüseyin Mete): the shared "Add to my request" button goes here. */}
+    </Card>
+  );
+}
+
+export default function AiSuggestionsPage() {
+  const [result, setResult] = useState(null);
+  const [submitted, setSubmitted] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+
+  const form = useForm({
+    mode: 'controlled',
+    initialValues: { hostCourseName: '', hostEcts: '', description: '', learningOutcomes: '' },
+    validate: {
+      hostCourseName: (v) => (v.trim() ? null : 'Course name is required'),
+      description: (v) => (v.trim() ? null : 'Paste the course description from the partner university'),
+    },
+  });
+
+  const submit = async (values) => {
+    setLoading(true);
+    setError(null);
+    try {
+      const data = await getAiSuggestions(values);
+      setResult(data);
+      setSubmitted(values);
+    } catch (e) {
+      setError(e.message);
+      setResult(null);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <Container size="md">
+      <Title order={2} mb="xs">AI course suggestions</Title>
+      <Text c="dimmed" mb="md">
+        Enter a course from your partner university. EquiMatch suggests the three most similar OSTİM courses.
+      </Text>
+
+      <Alert color="blue" variant="light" mb="md">
+        These are suggestions only. The Erasmus coordinator makes the final approval or rejection.
+      </Alert>
+
+      <Paper withBorder p="lg" radius="md" mb="lg">
+        <form onSubmit={form.onSubmit(submit)}>
+          <Stack>
+            <Grid>
+              <Grid.Col span={{ base: 12, sm: 8 }}>
+                <TextInput withAsterisk label="Partner course name" placeholder="e.g. Software Quality Assurance" {...form.getInputProps('hostCourseName')} />
+              </Grid.Col>
+              <Grid.Col span={{ base: 12, sm: 4 }}>
+                <NumberInput label="ECTS" allowNegative={false} step={0.5} decimalScale={1} {...form.getInputProps('hostEcts')} />
+              </Grid.Col>
+            </Grid>
+            <Textarea withAsterisk label="Course description" autosize minRows={3} {...form.getInputProps('description')} />
+            <Textarea label="Learning outcomes (optional)" autosize minRows={2} {...form.getInputProps('learningOutcomes')} />
+            <Group>
+              <Button type="submit" loading={loading}>Get suggestions</Button>
+            </Group>
+          </Stack>
+        </form>
+      </Paper>
+
+      {error && <Alert color="red" title="Could not get suggestions" mb="md">{error}</Alert>}
+
+      {result && !result.enoughInfo && (
+        <Alert color="yellow" title="Not enough information">
+          The description is too short to compare. Add the full course description or learning outcomes and try again.
+        </Alert>
+      )}
+
+      {result && result.enoughInfo && (
+        <Stack>
+          <Group justify="space-between">
+            <Title order={4}>Most similar OSTİM courses</Title>
+            {result.demo && <Badge color="gray" variant="outline">Demo data</Badge>}
+          </Group>
+          {result.suggestions.length === 0 ? (
+            <Text c="dimmed">No OSTİM courses are available to compare yet.</Text>
+          ) : (
+            result.suggestions.map((s, i) => (
+              <SuggestionCard key={s.ostimCourse.id} rank={i + 1} suggestion={s} hostCourse={submitted} />
+            ))
+          )}
+        </Stack>
+      )}
+    </Container>
+  );
+}
