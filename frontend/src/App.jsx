@@ -8,6 +8,7 @@ import CoordinatorDashboard from './pages/CoordinatorDashboard.jsx';
 import ArchiveSearchPage from './pages/ArchiveSearchPage.jsx';
 import AddRecordPage from './pages/AddRecordPage.jsx';
 import PlaceholderPage from './pages/PlaceholderPage.jsx';
+import AiSuggestionsPage from './pages/AiSuggestionsPage.jsx';
 import { useRole } from './auth/RoleContext.jsx';
 
 function HomeRedirect() {
@@ -32,7 +33,7 @@ export default function App() {
         <Route element={<RequireRole roles={['student']} />}>
           <Route path="/student" element={<StudentDashboard />} />
           {/* EDU-64 (Şevval) builds the real page here */}
-          <Route path="/student/ai" element={<PlaceholderPage title="AI course suggestions" issue="EDU-64" />} />
+          <Route path="/student/ai" element={<AiSuggestionsPage />} />
           {/* EDU-26 (Hüseyin Mete) builds the real page here */}
           <Route path="/student/request" element={<PlaceholderPage title="My request" issue="EDU-26" />} />
         </Route>
