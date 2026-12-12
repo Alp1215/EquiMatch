@@ -10,7 +10,7 @@ Body (same camelCase style as the frontend API module):
 Response:
     {"enoughInfo": true,
      "suggestions": [
-        {"ostimCourse": {"id": 1, "code": "SENG 2xx", "name": "...", "ects": 5},
+        {"ostimCourse": {"id": 1, "code": "SENG 2xx", "name": "...", "ects": 5, "description": "..."},
          "similarity": 0.27}, ...]}       # at most 3
 or, when the description is missing / too short:
     {"enoughInfo": false, "message": "Not enough information", "suggestions": []}
@@ -84,6 +84,7 @@ def get_suggestions(body: SuggestionRequest, db: Session = Depends(get_db)) -> d
                     "code": s["course"]["code"],
                     "name": s["course"]["name"],
                     "ects": float(s["course"]["ects"]) if s["course"]["ects"] is not None else None,
+                    "description": s["course"]["description"],  # for the side-by-side comparison (EDU-64)
                 },
                 "similarity": s["similarity"],
             }
