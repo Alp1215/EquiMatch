@@ -11,12 +11,15 @@ import {
 import { useForm } from '@mantine/form';
 import { getAiSuggestions } from '../api/ai.js';
 
-// Below this score a suggestion is shown as "low similarity" (review note on EDU-62).
+// Thresholds calibrated with the real partner course data (EDU-56): correct matches
+// scored 0.20–0.26, unrelated courses stayed below 0.06.
+// Below LOW_SIMILARITY a suggestion is shown as "low similarity" (review note on EDU-62).
 const LOW_SIMILARITY = 0.1;
+const STRONG_MATCH = 0.2;
 
 function similarityLabel(score) {
   if (score < LOW_SIMILARITY) return { label: 'Low similarity', color: 'gray' };
-  if (score >= 0.2) return { label: 'Strong match', color: 'green' };
+  if (score >= STRONG_MATCH) return { label: 'Strong match', color: 'green' };
   return { label: 'Possible match', color: 'blue' };
 }
 
@@ -139,7 +142,9 @@ export default function AiSuggestionsPage() {
 
       {result && !result.enoughInfo && (
         <Alert color="yellow" title="Not enough information">
-          The description is too short to compare. Add the full course description or learning outcomes and try again.
+          {result.message && result.message !== 'Not enough information'
+            ? `${result.message}. Please try again later or contact your coordinator.`
+            : 'The description is too short to compare. Add the full course description or learning outcomes and try again.'}
         </Alert>
       )}
 
@@ -149,6 +154,12 @@ export default function AiSuggestionsPage() {
             <Title order={4}>Most similar OSTİM courses</Title>
             {result.demo && <Badge color="gray" variant="outline">Demo data</Badge>}
           </Group>
+          {result.suggestions.length > 0 && result.suggestions[0].similarity < LOW_SIMILARITY && (
+            // EDU-21 acceptance criterion (PO decision): best score below 10% → low confidence
+            <Alert color="orange" variant="light" title="Low confidence – ask your coordinator">
+              None of the OSTİM courses is clearly similar to this course. Please discuss the equivalence with your Erasmus coordinator.
+            </Alert>
+          )}
           {result.suggestions.length === 0 ? (
             <Text c="dimmed">No OSTİM courses are available to compare yet.</Text>
           ) : (
