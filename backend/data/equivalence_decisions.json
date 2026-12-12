@@ -1,0 +1,402 @@
+[
+  {
+    "id": 1,
+    "source_course_id": 27,
+    "target_course_id": 16,
+    "status": "approved",
+    "note": "Synthetic demo decision; illustrative course-content overlap.",
+    "academic_year": "2025-2026",
+    "created_at": "2026-06-01T12:00:00+00:00",
+    "requested_by": null
+  },
+  {
+    "id": 2,
+    "source_course_id": 27,
+    "target_course_id": 25,
+    "status": "rejected",
+    "note": "Synthetic demo decision; illustrative insufficient course-content or credit alignment.",
+    "academic_year": "2025-2026",
+    "created_at": "2026-06-01T12:00:00+00:00",
+    "requested_by": null
+  },
+  {
+    "id": 3,
+    "source_course_id": 28,
+    "target_course_id": 1,
+    "status": "rejected",
+    "note": "Synthetic demo decision; illustrative insufficient course-content or credit alignment.",
+    "academic_year": "2025-2026",
+    "created_at": "2026-06-01T12:00:00+00:00",
+    "requested_by": null
+  },
+  {
+    "id": 4,
+    "source_course_id": 28,
+    "target_course_id": 22,
+    "status": "rejected",
+    "note": "Synthetic demo decision; illustrative insufficient course-content or credit alignment.",
+    "academic_year": "2025-2026",
+    "created_at": "2026-06-01T12:00:00+00:00",
+    "requested_by": null
+  },
+  {
+    "id": 5,
+    "source_course_id": 29,
+    "target_course_id": 26,
+    "status": "rejected",
+    "note": "Synthetic demo decision; illustrative insufficient course-content or credit alignment.",
+    "academic_year": "2025-2026",
+    "created_at": "2026-06-01T12:00:00+00:00",
+    "requested_by": null
+  },
+  {
+    "id": 6,
+    "source_course_id": 30,
+    "target_course_id": 8,
+    "status": "approved",
+    "note": "Synthetic demo decision; illustrative course-content overlap.",
+    "academic_year": "2025-2026",
+    "created_at": "2026-06-01T12:00:00+00:00",
+    "requested_by": null
+  },
+  {
+    "id": 7,
+    "source_course_id": 30,
+    "target_course_id": 12,
+    "status": "rejected",
+    "note": "Synthetic demo decision; illustrative insufficient course-content or credit alignment.",
+    "academic_year": "2025-2026",
+    "created_at": "2026-06-01T12:00:00+00:00",
+    "requested_by": null
+  },
+  {
+    "id": 8,
+    "source_course_id": 31,
+    "target_course_id": 6,
+    "status": "approved",
+    "note": "Synthetic demo decision; illustrative course-content overlap.",
+    "academic_year": "2025-2026",
+    "created_at": "2026-06-01T12:00:00+00:00",
+    "requested_by": null
+  },
+  {
+    "id": 9,
+    "source_course_id": 31,
+    "target_course_id": 2,
+    "status": "rejected",
+    "note": "Synthetic demo decision; illustrative insufficient course-content or credit alignment.",
+    "academic_year": "2025-2026",
+    "created_at": "2026-06-01T12:00:00+00:00",
+    "requested_by": null
+  },
+  {
+    "id": 10,
+    "source_course_id": 32,
+    "target_course_id": 10,
+    "status": "rejected",
+    "note": "Synthetic demo decision; illustrative insufficient course-content or credit alignment.",
+    "academic_year": "2025-2026",
+    "created_at": "2026-06-01T12:00:00+00:00",
+    "requested_by": null
+  },
+  {
+    "id": 11,
+    "source_course_id": 32,
+    "target_course_id": 22,
+    "status": "rejected",
+    "note": "Synthetic demo decision; illustrative insufficient course-content or credit alignment.",
+    "academic_year": "2025-2026",
+    "created_at": "2026-06-01T12:00:00+00:00",
+    "requested_by": null
+  },
+  {
+    "id": 12,
+    "source_course_id": 33,
+    "target_course_id": 3,
+    "status": "approved",
+    "note": "Synthetic demo decision; illustrative course-content overlap.",
+    "academic_year": "2025-2026",
+    "created_at": "2026-06-01T12:00:00+00:00",
+    "requested_by": null
+  },
+  {
+    "id": 13,
+    "source_course_id": 34,
+    "target_course_id": 9,
+    "status": "approved",
+    "note": "Synthetic demo decision; illustrative course-content overlap.",
+    "academic_year": "2025-2026",
+    "created_at": "2026-06-01T12:00:00+00:00",
+    "requested_by": null
+  },
+  {
+    "id": 14,
+    "source_course_id": 34,
+    "target_course_id": 11,
+    "status": "rejected",
+    "note": "Synthetic demo decision; illustrative insufficient course-content or credit alignment.",
+    "academic_year": "2025-2026",
+    "created_at": "2026-06-01T12:00:00+00:00",
+    "requested_by": null
+  },
+  {
+    "id": 15,
+    "source_course_id": 35,
+    "target_course_id": 26,
+    "status": "rejected",
+    "note": "Synthetic demo decision; illustrative insufficient course-content or credit alignment.",
+    "academic_year": "2025-2026",
+    "created_at": "2026-06-01T12:00:00+00:00",
+    "requested_by": null
+  },
+  {
+    "id": 16,
+    "source_course_id": 35,
+    "target_course_id": 8,
+    "status": "rejected",
+    "note": "Synthetic demo decision; illustrative insufficient course-content or credit alignment.",
+    "academic_year": "2025-2026",
+    "created_at": "2026-06-01T12:00:00+00:00",
+    "requested_by": null
+  },
+  {
+    "id": 17,
+    "source_course_id": 36,
+    "target_course_id": 22,
+    "status": "rejected",
+    "note": "Synthetic demo decision; illustrative insufficient course-content or credit alignment.",
+    "academic_year": "2025-2026",
+    "created_at": "2026-06-01T12:00:00+00:00",
+    "requested_by": null
+  },
+  {
+    "id": 18,
+    "source_course_id": 36,
+    "target_course_id": 10,
+    "status": "rejected",
+    "note": "Synthetic demo decision; illustrative insufficient course-content or credit alignment.",
+    "academic_year": "2025-2026",
+    "created_at": "2026-06-01T12:00:00+00:00",
+    "requested_by": null
+  },
+  {
+    "id": 19,
+    "source_course_id": 37,
+    "target_course_id": 5,
+    "status": "approved",
+    "note": "Synthetic demo decision; illustrative course-content overlap.",
+    "academic_year": "2025-2026",
+    "created_at": "2026-06-01T12:00:00+00:00",
+    "requested_by": null
+  },
+  {
+    "id": 20,
+    "source_course_id": 38,
+    "target_course_id": 10,
+    "status": "rejected",
+    "note": "Synthetic demo decision; illustrative insufficient course-content or credit alignment.",
+    "academic_year": "2025-2026",
+    "created_at": "2026-06-01T12:00:00+00:00",
+    "requested_by": null
+  },
+  {
+    "id": 21,
+    "source_course_id": 38,
+    "target_course_id": 21,
+    "status": "rejected",
+    "note": "Synthetic demo decision; illustrative insufficient course-content or credit alignment.",
+    "academic_year": "2025-2026",
+    "created_at": "2026-06-01T12:00:00+00:00",
+    "requested_by": null
+  },
+  {
+    "id": 22,
+    "source_course_id": 39,
+    "target_course_id": 14,
+    "status": "rejected",
+    "note": "Synthetic demo decision; illustrative insufficient course-content or credit alignment.",
+    "academic_year": "2025-2026",
+    "created_at": "2026-06-01T12:00:00+00:00",
+    "requested_by": null
+  },
+  {
+    "id": 23,
+    "source_course_id": 40,
+    "target_course_id": 9,
+    "status": "approved",
+    "note": "Synthetic demo decision; illustrative course-content overlap.",
+    "academic_year": "2025-2026",
+    "created_at": "2026-06-01T12:00:00+00:00",
+    "requested_by": null
+  },
+  {
+    "id": 24,
+    "source_course_id": 40,
+    "target_course_id": 11,
+    "status": "rejected",
+    "note": "Synthetic demo decision; illustrative insufficient course-content or credit alignment.",
+    "academic_year": "2025-2026",
+    "created_at": "2026-06-01T12:00:00+00:00",
+    "requested_by": null
+  },
+  {
+    "id": 25,
+    "source_course_id": 41,
+    "target_course_id": 3,
+    "status": "approved",
+    "note": "Synthetic demo decision; illustrative course-content overlap.",
+    "academic_year": "2025-2026",
+    "created_at": "2026-06-01T12:00:00+00:00",
+    "requested_by": null
+  },
+  {
+    "id": 26,
+    "source_course_id": 42,
+    "target_course_id": 15,
+    "status": "approved",
+    "note": "Synthetic demo decision; illustrative course-content overlap.",
+    "academic_year": "2025-2026",
+    "created_at": "2026-06-01T12:00:00+00:00",
+    "requested_by": null
+  },
+  {
+    "id": 27,
+    "source_course_id": 42,
+    "target_course_id": 14,
+    "status": "rejected",
+    "note": "Synthetic demo decision; illustrative insufficient course-content or credit alignment.",
+    "academic_year": "2025-2026",
+    "created_at": "2026-06-01T12:00:00+00:00",
+    "requested_by": null
+  },
+  {
+    "id": 28,
+    "source_course_id": 43,
+    "target_course_id": 1,
+    "status": "approved",
+    "note": "Synthetic demo decision; illustrative course-content overlap.",
+    "academic_year": "2025-2026",
+    "created_at": "2026-06-01T12:00:00+00:00",
+    "requested_by": null
+  },
+  {
+    "id": 29,
+    "source_course_id": 43,
+    "target_course_id": 2,
+    "status": "rejected",
+    "note": "Synthetic demo decision; illustrative insufficient course-content or credit alignment.",
+    "academic_year": "2025-2026",
+    "created_at": "2026-06-01T12:00:00+00:00",
+    "requested_by": null
+  },
+  {
+    "id": 30,
+    "source_course_id": 44,
+    "target_course_id": 9,
+    "status": "approved",
+    "note": "Synthetic demo decision; illustrative course-content overlap.",
+    "academic_year": "2025-2026",
+    "created_at": "2026-06-01T12:00:00+00:00",
+    "requested_by": null
+  },
+  {
+    "id": 31,
+    "source_course_id": 44,
+    "target_course_id": 11,
+    "status": "rejected",
+    "note": "Synthetic demo decision; illustrative insufficient course-content or credit alignment.",
+    "academic_year": "2025-2026",
+    "created_at": "2026-06-01T12:00:00+00:00",
+    "requested_by": null
+  },
+  {
+    "id": 32,
+    "source_course_id": 45,
+    "target_course_id": 1,
+    "status": "approved",
+    "note": "Synthetic demo decision; illustrative course-content overlap.",
+    "academic_year": "2025-2026",
+    "created_at": "2026-06-01T12:00:00+00:00",
+    "requested_by": null
+  },
+  {
+    "id": 33,
+    "source_course_id": 45,
+    "target_course_id": 22,
+    "status": "rejected",
+    "note": "Synthetic demo decision; illustrative insufficient course-content or credit alignment.",
+    "academic_year": "2025-2026",
+    "created_at": "2026-06-01T12:00:00+00:00",
+    "requested_by": null
+  },
+  {
+    "id": 34,
+    "source_course_id": 46,
+    "target_course_id": 8,
+    "status": "approved",
+    "note": "Synthetic demo decision; illustrative course-content overlap.",
+    "academic_year": "2025-2026",
+    "created_at": "2026-06-01T12:00:00+00:00",
+    "requested_by": null
+  },
+  {
+    "id": 35,
+    "source_course_id": 46,
+    "target_course_id": 12,
+    "status": "rejected",
+    "note": "Synthetic demo decision; illustrative insufficient course-content or credit alignment.",
+    "academic_year": "2025-2026",
+    "created_at": "2026-06-01T12:00:00+00:00",
+    "requested_by": null
+  },
+  {
+    "id": 36,
+    "source_course_id": 47,
+    "target_course_id": 3,
+    "status": "approved",
+    "note": "Synthetic demo decision; illustrative course-content overlap.",
+    "academic_year": "2025-2026",
+    "created_at": "2026-06-01T12:00:00+00:00",
+    "requested_by": null
+  },
+  {
+    "id": 37,
+    "source_course_id": 48,
+    "target_course_id": 26,
+    "status": "rejected",
+    "note": "Synthetic demo decision; illustrative insufficient course-content or credit alignment.",
+    "academic_year": "2025-2026",
+    "created_at": "2026-06-01T12:00:00+00:00",
+    "requested_by": null
+  },
+  {
+    "id": 38,
+    "source_course_id": 49,
+    "target_course_id": 10,
+    "status": "approved",
+    "note": "Synthetic demo decision; illustrative course-content overlap.",
+    "academic_year": "2025-2026",
+    "created_at": "2026-06-01T12:00:00+00:00",
+    "requested_by": null
+  },
+  {
+    "id": 39,
+    "source_course_id": 50,
+    "target_course_id": 6,
+    "status": "approved",
+    "note": "Synthetic demo decision; illustrative course-content overlap.",
+    "academic_year": "2025-2026",
+    "created_at": "2026-06-01T12:00:00+00:00",
+    "requested_by": null
+  },
+  {
+    "id": 40,
+    "source_course_id": 50,
+    "target_course_id": 2,
+    "status": "rejected",
+    "note": "Synthetic demo decision; illustrative insufficient course-content or credit alignment.",
+    "academic_year": "2025-2026",
+    "created_at": "2026-06-01T12:00:00+00:00",
+    "requested_by": null
+  }
+]

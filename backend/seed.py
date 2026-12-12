@@ -3,8 +3,8 @@
 import json
 from pathlib import Path
 from datetime import datetime
-
-from database import SessionLocal
+from sqlalchemy import text
+from database import SessionLocal, Base, engine
 from models import (
     University,
     Course,
@@ -23,6 +23,7 @@ def load_json(filename):
 
 
 def seed():
+    Base.metadata.create_all(bind=engine)
     universities = load_json("universities.json")
     courses = load_json("courses.json")
     decisions = load_json("equivalence_decisions.json")
@@ -59,9 +60,24 @@ def seed():
 
         db.flush()
 
-        # Insert historical equivalence decisions
+           # Insert historical equivalence decisions
         for decision in decisions:
             db.add(EquivalenceDecision(**decision))
+
+        db.flush()
+
+        # Synchronize PostgreSQL ID sequences
+        for table in (
+            "universities",
+            "courses",
+            "equivalence_decisions"
+        ):
+            db.execute(text(f"""
+                SELECT setval(
+                    pg_get_serial_sequence('{table}', 'id'),
+                    (SELECT MAX(id) FROM {table})
+                )
+            """))
 
         db.commit()
 
