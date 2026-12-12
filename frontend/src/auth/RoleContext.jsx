@@ -1,18 +1,18 @@
 // Minimal role store so the login page (EDU-43) and routing (EDU-53) work.
-// Alperen owns keeping the role in the session + sending it to the API (EDU-42)
-// and logout (EDU-41); extend or replace this file in those subtasks.
+// The role is kept in localStorage, so it survives a page reload and stays
+// until the user logs out (EDU-11 acceptance criterion).
 import { createContext, useContext, useState } from 'react';
+import { getStoredRole, isValidRole, ROLE_STORAGE_KEY } from './roles.js';
 
-const STORAGE_KEY = 'equimatch.role';
 const RoleContext = createContext(null);
 
 export function RoleProvider({ children }) {
-  const [role, setRoleState] = useState(() => localStorage.getItem(STORAGE_KEY));
+  const [role, setRoleState] = useState(getStoredRole);
 
   const setRole = (newRole) => {
-    if (newRole) localStorage.setItem(STORAGE_KEY, newRole);
-    else localStorage.removeItem(STORAGE_KEY);
-    setRoleState(newRole);
+    if (isValidRole(newRole)) localStorage.setItem(ROLE_STORAGE_KEY, newRole);
+    else localStorage.removeItem(ROLE_STORAGE_KEY);
+    setRoleState(isValidRole(newRole) ? newRole : null);
   };
 
   return <RoleContext.Provider value={{ role, setRole }}>{children}</RoleContext.Provider>;

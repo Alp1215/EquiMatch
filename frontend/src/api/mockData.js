@@ -21,3 +21,29 @@ export const equivalences = [
   { id: 3, universityId: 3, department: 'Computer Engineering', hostCourseCode: 'IN0008', hostCourseName: 'Fundamentals of Databases', hostEcts: 6, ostimCourseId: 3, decision: 'approved', academicYear: '2023-2024', note: '' },
   { id: 4, universityId: 3, department: 'Software Engineering', hostCourseCode: 'IN0002', hostCourseName: 'Introduction to Software Engineering', hostEcts: 5, ostimCourseId: 2, decision: 'rejected', academicYear: '2023-2024', note: 'Content overlap below 50%' },
 ];
+
+// Records added with the "Add record" form (EDU-66) are kept in localStorage,
+// so in the demo they stay in the archive search after a page reload.
+const ADDED_KEY = 'equimatch.mock.addedRecords';
+
+function loadAdded() {
+  try {
+    const added = JSON.parse(localStorage.getItem(ADDED_KEY) || '[]');
+    return Array.isArray(added) ? added : [];
+  } catch {
+    return [];
+  }
+}
+
+equivalences.push(...loadAdded());
+
+export function addEquivalence(record) {
+  const created = { ...record, id: Math.max(0, ...equivalences.map((e) => e.id)) + 1 };
+  equivalences.push(created);
+  try {
+    localStorage.setItem(ADDED_KEY, JSON.stringify([...loadAdded(), created]));
+  } catch {
+    // storage full or blocked: the record still stays until the page reloads
+  }
+  return created;
+}

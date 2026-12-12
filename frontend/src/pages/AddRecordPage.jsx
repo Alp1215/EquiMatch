@@ -1,16 +1,14 @@
 // EDU-66: "Add record" form for coordinators (story EDU-25, stretch).
+// Acceptance criteria (EDU-25):
+// - all fields are required except the coordinator note
+// - ECTS must be a positive number
+// - a saved record appears in the archive search immediately
 import { useEffect, useState } from 'react';
-import { Alert, Anchor, Button, Container, Grid, NumberInput, Paper, Select, Textarea, TextInput, Title } from '@mantine/core';
+import { Alert, Anchor, Button, Container, Grid, Group, NumberInput, Paper, Select, Text, Textarea, TextInput, Title } from '@mantine/core';
 import { useForm } from '@mantine/form';
 import { Link } from 'react-router';
 import { createEquivalence, getDepartments, getOstimCourses, getUniversities } from '../api/equivalences.js';
-
-const required = (label) => (value) => (value === null || value === undefined || String(value).trim() === '' ? `${label} is required` : null);
-const positiveEcts = (value) => (typeof value !== 'number' || !(value > 0) ? 'ECTS must be a positive number' : null);
-const academicYear = (value) => {
-  const match = /^(\d{4})-(\d{4})$/.exec(value || '');
-  return match && Number(match[2]) === Number(match[1]) + 1 ? null : 'Use the format 2025-2026';
-};
+import { recordValidators, toRecordPayload } from '../utils/recordValidation.js';
 
 export default function AddRecordPage() {
   const [universities, setUniversities] = useState([]);
@@ -43,28 +41,15 @@ export default function AddRecordPage() {
       academicYear: '',
       note: '',
     },
-    validate: {
-      universityId: required('Partner university'),
-      department: required('Department'),
-      hostCourseCode: required('Host course code'),
-      hostCourseName: required('Host course name'),
-      hostEcts: positiveEcts,
-      ostimCourseId: required('OSTİM course'),
-      decision: required('Decision'),
-      academicYear,
-      // note is optional
-    },
+    validate: recordValidators,
+    validateInputOnBlur: true,
   });
 
   const submit = async (values) => {
     setSaving(true);
     setError(null);
     try {
-      const record = await createEquivalence({
-        ...values,
-        universityId: Number(values.universityId),
-        ostimCourseId: Number(values.ostimCourseId),
-      });
+      const record = await createEquivalence(toRecordPayload(values));
       setSaved(record);
       form.reset();
     } catch (e) {
@@ -76,11 +61,15 @@ export default function AddRecordPage() {
 
   return (
     <Container size="sm">
-      <Title order={2} mb="md">Add a past equivalence record</Title>
+      <Title order={2} mb={4}>Add a past equivalence record</Title>
+      <Text c="dimmed" mb="md">
+        Saved records appear in the archive search right away. Fields marked * are required.
+      </Text>
 
       {saved && (
         <Alert color="green" mb="md" title="Record saved" withCloseButton onClose={() => setSaved(null)}>
-          {saved.hostCourseName} is now in the archive. <Anchor component={Link} to="/archive">Open the archive search</Anchor>
+          {saved.hostCourseCode} – {saved.hostCourseName} is now in the archive.{' '}
+          <Anchor component={Link} to={`/archive?q=${encodeURIComponent(saved.hostCourseCode)}`}>View it in the archive search</Anchor>
         </Alert>
       )}
       {error && <Alert color="red" mb="md" title="Could not save">{error}</Alert>}
@@ -89,16 +78,16 @@ export default function AddRecordPage() {
         <form onSubmit={form.onSubmit(submit)}>
           <Grid>
             <Grid.Col span={{ base: 12, sm: 6 }}>
-              <Select withAsterisk label="Partner university" data={universities.map((u) => ({ value: String(u.id), label: u.name }))} {...form.getInputProps('universityId')} />
+              <Select withAsterisk searchable label="Partner university" data={universities.map((u) => ({ value: String(u.id), label: u.name }))} {...form.getInputProps('universityId')} />
             </Grid.Col>
             <Grid.Col span={{ base: 12, sm: 6 }}>
               <Select withAsterisk label="Department" data={departments} {...form.getInputProps('department')} />
             </Grid.Col>
             <Grid.Col span={{ base: 12, sm: 4 }}>
-              <TextInput withAsterisk label="Host course code" {...form.getInputProps('hostCourseCode')} />
+              <TextInput withAsterisk label="Host course code" placeholder="e.g. EIC0045" {...form.getInputProps('hostCourseCode')} />
             </Grid.Col>
             <Grid.Col span={{ base: 12, sm: 8 }}>
-              <TextInput withAsterisk label="Host course name" {...form.getInputProps('hostCourseName')} />
+              <TextInput withAsterisk label="Host course name" placeholder="Course name at the partner university" {...form.getInputProps('hostCourseName')} />
             </Grid.Col>
             <Grid.Col span={{ base: 12, sm: 4 }}>
               <NumberInput withAsterisk label="Host course ECTS" allowNegative={false} step={0.5} decimalScale={1} {...form.getInputProps('hostEcts')} />
@@ -122,7 +111,10 @@ export default function AddRecordPage() {
               <Textarea label="Coordinator note (optional)" autosize minRows={2} {...form.getInputProps('note')} />
             </Grid.Col>
             <Grid.Col span={12}>
-              <Button type="submit" loading={saving}>Save record</Button>
+              <Group>
+                <Button type="submit" loading={saving}>Save record</Button>
+                <Button variant="default" onClick={() => form.reset()} disabled={saving}>Clear form</Button>
+              </Group>
             </Grid.Col>
           </Grid>
         </form>
