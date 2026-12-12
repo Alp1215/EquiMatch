@@ -6,13 +6,15 @@ from ai_routes import router as ai_router
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
-
+from equivalence_routes import router as equivalence_router
 from database import get_db
 
 app = FastAPI(
     title="EquiMatch API",
     version="0.1.0",
 )
+
+app.include_router(equivalence_router)
 
 allowed_origins = [
     origin.strip()
