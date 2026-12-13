@@ -29,6 +29,7 @@ def build_response(
 
     return EquivalenceResponse(
         id=record.id,
+        universityId=university.id,
         university=university.name,
         department=host_course.department,
         hostCourseCode=host_course.code,
@@ -38,6 +39,7 @@ def build_response(
             code=ostim_course.code,
             name=ostim_course.name,
             ects=ostim_course.ects,
+            id=ostim_course.id,
         ),
         decision=record.status,
         academicYear=record.academic_year,
