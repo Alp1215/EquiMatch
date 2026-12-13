@@ -14,8 +14,10 @@ Acceptance criteria (EDU-27):
 - The request becomes Approved, Partially approved or Rejected; decided pairs are
   added to the archive automatically (PO decision EDU-73: approved AND rejected).
 """
-from typing import Literal
+import re
+from datetime import datetime, timezone
 
+from typing import Literal
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
@@ -23,6 +25,9 @@ from sqlalchemy.orm import Session
 from auth import require_coordinator
 from database import get_db
 from models import Course, EquivalenceDecision, EquivalenceRequest, RequestPair, University
+
+from auth import require_student
+from request_schemas import RequestDraft
 
 router = APIRouter(prefix="/api/requests", tags=["Requests (coordinator)"])
 
@@ -71,8 +76,8 @@ def build_item(pair: RequestPair, db: Session) -> dict:
         "hostEcts": host.ects,
         "ostimCourseId": ostim.id,
         "ostimCourse": {"id": ostim.id, "code": ostim.code, "name": ostim.name, "ects": ostim.ects},
-        "source": "archive" if archive else "manual",
-        "archiveDecision": archive,
+        "source": pair.source,
+        "archiveDecision": pair.archive_decision,
         "aiSimilarity": pair.ai_similarity,
         "decision": None if pair.status == "pending" else pair.status,
         "note": pair.note,
@@ -88,11 +93,11 @@ def build_request(req: EquivalenceRequest, db: Session, with_items: bool = True)
         "id": req.id,
         "status": frontend_status(req.status),
         "result": req.status if req.status in FINAL_STATUSES else None,
-        "studentName": name,
-        "studentNo": number,
+        "studentName": name or "",
+        "studentNo": req.student_no or number or "",
         "academicYear": req.academic_year,
-        "submittedAt": req.created_at.isoformat() if req.created_at else None,
-        "decidedAt": None,  # no column for it in the EDU-54 schema
+        "submittedAt": req.submitted_at.isoformat() if req.submitted_at else None,
+        "decidedAt": req.decided_at.isoformat() if req.decided_at else None,
         "coordinatorComment": req.note if req.status in FINAL_STATUSES else None,
         "pairCount": len(pairs),
     }
@@ -102,6 +107,183 @@ def build_request(req: EquivalenceRequest, db: Session, with_items: bool = True)
 
 
 # ---------- endpoints ----------
+
+def latest_student_request(db: Session):
+    return (
+        db.query(EquivalenceRequest)
+        .order_by(EquivalenceRequest.id.desc())
+        .first()
+    )
+
+
+def save_student_draft(draft: RequestDraft, db: Session):
+    record = latest_student_request(db)
+
+    if draft.id is not None:
+        record = db.get(EquivalenceRequest, draft.id)
+
+        if record is None:
+            raise HTTPException(404, "Request not found")
+
+        if record.status != "draft":
+            raise HTTPException(409, "Request is locked")
+
+    elif record and record.status == "submitted":
+        raise HTTPException(409, "Request is locked")
+
+    elif record is None or record.status != "draft":
+        now = datetime.now(timezone.utc)
+        year = now.year if now.month >= 9 else now.year - 1
+
+        record = EquivalenceRequest(
+            requested_by="",
+            status="draft",
+            academic_year=f"{year}-{year + 1}",
+        )
+        db.add(record)
+        db.flush()
+
+    name = draft.studentName.strip()
+    number = draft.studentNo.strip()
+
+    if len(number) > 12 or len(name) + len(number) > 254:
+        raise HTTPException(400, "Student information is too long")
+
+    if "|" in name or "|" in number:
+        raise HTTPException(400, "Invalid student information")
+
+    record.requested_by = f"{name}|{number}"
+    record.student_no = number
+
+    db.query(RequestPair).filter_by(
+        request_id=record.id
+    ).delete()
+
+    seen = set()
+
+    for item in draft.items:
+        code = item.hostCourseCode.strip().upper()
+        name = item.hostCourseName.strip()
+
+        if not code or not name:
+            raise HTTPException(400, "Invalid host course")
+
+        key = (item.universityId, code, item.ostimCourseId)
+
+        if key in seen:
+            raise HTTPException(400, "Duplicate course pair")
+
+        seen.add(key)
+
+        university = db.get(University, item.universityId)
+
+        if university is None or university.is_home:
+            raise HTTPException(400, "Invalid partner university")
+
+        ostim = db.get(Course, item.ostimCourseId)
+
+        if ostim is None:
+            raise HTTPException(404, "OSTIM course not found")
+
+        ostim_university = db.get(University, ostim.university_id)
+
+        if not ostim_university.is_home:
+            raise HTTPException(400, "Invalid OSTIM course")
+
+        host = db.query(Course).filter_by(
+            university_id=university.id,
+            code=code,
+        ).first()
+
+        if host is None:
+            host = Course(
+                university_id=university.id,
+                code=code,
+                name=name,
+                ects=item.hostEcts,
+                department="Unknown",
+            )
+            db.add(host)
+            db.flush()
+
+        db.add(RequestPair(
+            request_id=record.id,
+            source_course_id=host.id,
+            target_course_id=ostim.id,
+            status="pending",
+            source=item.source,
+            archive_decision=item.archiveDecision,
+        ))
+
+    db.flush()
+    return record
+
+
+@router.get("/me")
+def get_my_request(
+    db: Session = Depends(get_db),
+    _role: str = Depends(require_student),
+):
+    record = latest_student_request(db)
+
+    if record is None:
+        return {
+            "id": None,
+            "status": "draft",
+            "studentName": "",
+            "studentNo": "",
+            "items": [],
+        }
+
+    return build_request(record, db)
+
+
+@router.put("/me")
+def save_my_draft(
+    draft: RequestDraft,
+    db: Session = Depends(get_db),
+    _role: str = Depends(require_student),
+):
+    try:
+        record = save_student_draft(draft, db)
+        db.commit()
+        db.refresh(record)
+        return build_request(record, db)
+
+    except Exception:
+        db.rollback()
+        raise
+
+
+@router.post("/me/submit")
+def submit_my_request(
+    draft: RequestDraft,
+    db: Session = Depends(get_db),
+    _role: str = Depends(require_student),
+):
+    if not draft.studentName.strip():
+        raise HTTPException(400, "Enter your name")
+
+    if not re.fullmatch(r"[0-9]{6,12}", draft.studentNo.strip()):
+        raise HTTPException(400, "Enter a valid student number")
+
+    if not draft.items:
+        raise HTTPException(400, "Add at least one course pair")
+
+    try:
+        record = save_student_draft(draft, db)
+
+        record.status = "submitted"
+        record.submitted_at = datetime.now(timezone.utc)
+
+        db.commit()
+        db.refresh(record)
+
+        return build_request(record, db)
+
+    except Exception:
+        db.rollback()
+        raise
 
 @router.get("")
 def list_requests(
@@ -197,7 +379,9 @@ def decide_request(
     else:
         req.status = "partially_approved"
     req.note = body.comment.strip() if body.comment and body.comment.strip() else None
+    req.decided_at = datetime.now(timezone.utc)
 
+    
     db.commit()
     db.refresh(req)
     return build_request(req, db)

@@ -80,6 +80,10 @@ class EquivalenceRequest(Base):
     requested_by: Mapped[str] = mapped_column(String(255))
     status: Mapped[str] = mapped_column(String(30), default="draft")
     academic_year: Mapped[str] = mapped_column(String(9))
+    student_no: Mapped[str | None] = mapped_column(String(12))
+    submitted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    decided_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
 
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
@@ -101,6 +105,9 @@ class RequestPair(Base):
     __tablename__ = "request_pair"
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    source: Mapped[str] = mapped_column(String(20), default="manual")
+    archive_decision: Mapped[str | None] = mapped_column(String(20))
+
 
     request_id: Mapped[int] = mapped_column(
         ForeignKey("equivalence_request.id")
