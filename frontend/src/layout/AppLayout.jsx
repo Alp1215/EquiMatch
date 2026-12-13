@@ -21,14 +21,13 @@ const LINKS = {
 };
 
 export default function AppLayout() {
-  const { role, setRole } = useRole();
+  const { role, logout: clearRole } = useRole();
   const navigate = useNavigate();
 
   const logout = () => {
-    setRole(null); // full logout behaviour: EDU-41 (Alperen)
-    navigate('/login');
+    clearRole();
+    navigate('/login', { replace: true });
   };
-
   return (
     <AppShell header={{ height: 60 }} padding="md">
       <AppShell.Header>

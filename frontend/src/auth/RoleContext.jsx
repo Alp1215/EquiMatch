@@ -10,12 +10,26 @@ export function RoleProvider({ children }) {
   const [role, setRoleState] = useState(getStoredRole);
 
   const setRole = (newRole) => {
-    if (isValidRole(newRole)) localStorage.setItem(ROLE_STORAGE_KEY, newRole);
-    else localStorage.removeItem(ROLE_STORAGE_KEY);
-    setRoleState(isValidRole(newRole) ? newRole : null);
+    if (isValidRole(newRole)) {
+      localStorage.setItem(ROLE_STORAGE_KEY, newRole);
+      setRoleState(newRole);
+    } else {
+      localStorage.removeItem(ROLE_STORAGE_KEY);
+      setRoleState(null);
+    }
   };
 
-  return <RoleContext.Provider value={{ role, setRole }}>{children}</RoleContext.Provider>;
+  // EDU-41: clear stored role and reset session state on logout
+  const logout = () => {
+    localStorage.removeItem(ROLE_STORAGE_KEY);
+    setRoleState(null);
+  };
+
+  return (
+    <RoleContext.Provider value={{ role, setRole, logout }}>
+      {children}
+    </RoleContext.Provider>
+  );
 }
 
 export function useRole() {
