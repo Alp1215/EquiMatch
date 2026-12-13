@@ -8,6 +8,7 @@ import CoordinatorDashboard from './pages/CoordinatorDashboard.jsx';
 import ArchiveSearchPage from './pages/ArchiveSearchPage.jsx';
 import AddRecordPage from './pages/AddRecordPage.jsx';
 import PlaceholderPage from './pages/PlaceholderPage.jsx';
+import AiSuggestionsPage from './pages/AiSuggestionsPage.jsx';
 import MyRequestPage from './pages/MyRequestPage.jsx';
 import PendingRequestsPage from './pages/PendingRequestsPage.jsx';
 import RequestReviewPage from './pages/RequestReviewPage.jsx';
@@ -35,7 +36,7 @@ export default function App() {
         <Route element={<RequireRole roles={['student']} />}>
           <Route path="/student" element={<StudentDashboard />} />
           {/* EDU-64 (Şevval) builds the real page here */}
-          <Route path="/student/ai" element={<PlaceholderPage title="AI course suggestions" issue="EDU-64" />} />
+          <Route path="/student/ai" element={<AiSuggestionsPage />} />
           {/* EDU-26: student request form (EDU-69, EDU-70) */}
           <Route path="/student/request" element={<MyRequestPage />} />
         </Route>
