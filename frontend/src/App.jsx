@@ -9,6 +9,9 @@ import ArchiveSearchPage from './pages/ArchiveSearchPage.jsx';
 import AddRecordPage from './pages/AddRecordPage.jsx';
 import PlaceholderPage from './pages/PlaceholderPage.jsx';
 import AiSuggestionsPage from './pages/AiSuggestionsPage.jsx';
+import MyRequestPage from './pages/MyRequestPage.jsx';
+import PendingRequestsPage from './pages/PendingRequestsPage.jsx';
+import RequestReviewPage from './pages/RequestReviewPage.jsx';
 import { useRole } from './auth/RoleContext.jsx';
 
 function HomeRedirect() {
@@ -34,16 +37,17 @@ export default function App() {
           <Route path="/student" element={<StudentDashboard />} />
           {/* EDU-64 (Şevval) builds the real page here */}
           <Route path="/student/ai" element={<AiSuggestionsPage />} />
-          {/* EDU-26 (Hüseyin Mete) builds the real page here */}
-          <Route path="/student/request" element={<PlaceholderPage title="My request" issue="EDU-26" />} />
+          {/* EDU-26: student request form (EDU-69, EDU-70) */}
+          <Route path="/student/request" element={<MyRequestPage />} />
         </Route>
 
         {/* Coordinator pages */}
         <Route element={<RequireRole roles={['coordinator']} />}>
           <Route path="/coordinator" element={<CoordinatorDashboard />} />
           <Route path="/coordinator/records/new" element={<AddRecordPage />} />
-          {/* EDU-27 (Hüseyin Mete) builds the real review screen here */}
-          <Route path="/coordinator/requests" element={<PlaceholderPage title="Pending requests" issue="EDU-27" />} />
+          {/* EDU-27: pending requests and review screen (EDU-72) */}
+          <Route path="/coordinator/requests" element={<PendingRequestsPage />} />
+          <Route path="/coordinator/requests/:id" element={<RequestReviewPage />} />
         </Route>
       </Route>
 
