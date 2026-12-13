@@ -29,23 +29,24 @@ def build_response(
     university = db.get(University, host_course.university_id)
 
     return EquivalenceResponse(
-        id=record.id,
-        universityId=university.id,
-        university=university.name,
-        department=host_course.department,
-        hostCourseCode=host_course.code,
-        hostCourseName=host_course.name,
-        hostEcts=host_course.ects,
-        ostimCourse=OstimCourseResponse(
-            code=ostim_course.code,
-            name=ostim_course.name,
-            ects=ostim_course.ects,
-            id=ostim_course.id,
-        ),
-        decision=record.status,
-        academicYear=record.academic_year,
-        note=record.note,
-    )
+    id=record.id,
+    universityId=university.id,
+    university=university.name,
+    department=host_course.department,
+    hostCourseCode=host_course.code,
+    hostCourseName=host_course.name,
+    hostEcts=host_course.ects,
+    ostimCourseId=ostim_course.id,
+    ostimCourse=OstimCourseResponse(
+        id=ostim_course.id,
+        code=ostim_course.code,
+        name=ostim_course.name,
+        ects=ostim_course.ects,
+    ),
+    decision=record.status,
+    academicYear=record.academic_year,
+    note=record.note, 
+   )
 
 @router.get(
     "",

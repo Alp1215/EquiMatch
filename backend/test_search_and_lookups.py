@@ -152,3 +152,13 @@ def test_lookup_ostim_courses_returns_only_home_courses(client):
     codes = [c["code"] for c in res.json()]
     assert codes == ["CENG 303", "SENG 204"]
     assert all({"id", "code", "name", "ects"} <= set(c.keys()) for c in res.json())
+def test_search_includes_university_and_ostim_course_ids(client):
+    res = client.get("/api/equivalences")
+    assert res.status_code == 200
+    data = res.json()
+    assert len(data) == 2
+    for item in data:
+        assert isinstance(item["universityId"], int)
+        assert isinstance(item["ostimCourseId"], int)
+        assert isinstance(item["ostimCourse"]["id"], int)
+        assert item["ostimCourseId"] == item["ostimCourse"]["id"]
