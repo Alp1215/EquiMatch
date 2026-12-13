@@ -57,7 +57,8 @@ def client():
                            academic_year="2026-2027", created_at=T0),
         EquivalenceRequest(id=3, requested_by="Draft Student|1", status="draft",
                            academic_year="2026-2027", created_at=T0),
-        RequestPair(id=10, request_id=2, source_course_id=30, target_course_id=1, ai_similarity=0.34),
+        RequestPair(id=10, request_id=2, source_course_id=30, target_course_id=1, ai_similarity=0.34,
+                    source="archive", archive_decision="approved"),  # set by the student side (EDU-68)
         RequestPair(id=11, request_id=2, source_course_id=31, target_course_id=2),
         RequestPair(id=12, request_id=1, source_course_id=30, target_course_id=1),
     ])
