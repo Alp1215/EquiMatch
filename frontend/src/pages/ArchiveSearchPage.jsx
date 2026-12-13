@@ -8,6 +8,8 @@ import { Alert, Anchor, Badge, Button, Container, Grid, Group, Loader, Select, T
 import { Link, useSearchParams } from 'react-router';
 import { getDepartments, getUniversities, searchEquivalences } from '../api/equivalences.js';
 import { useRole } from '../auth/RoleContext.jsx';
+import { getMyRequest, saveMyDraft } from '../api/requests.js';
+import { addPair, hasPair, isEditable } from '../utils/requestRules.js';
 import { EMPTY_FILTERS, filtersFromParams, filtersToParams } from '../utils/search.js';
 
 const DECISIONS = [
@@ -27,11 +29,45 @@ export default function ArchiveSearchPage() {
   const [results, setResults] = useState(null); // null = not searched yet
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
+  // EDU-70: students can add a result straight to their request
+  const [myRequest, setMyRequest] = useState(null);
+  const [added, setAdded] = useState(null);
 
   useEffect(() => {
     getUniversities().then(setUniversities).catch((e) => setError(e.message));
     getDepartments().then(setDepartments).catch((e) => setError(e.message));
   }, []);
+
+  useEffect(() => {
+    if (role === 'student') getMyRequest().then(setMyRequest).catch((e) => setError(e.message));
+  }, [role]);
+
+  const toPair = (r) => ({
+    universityId: r.universityId,
+    university: r.university,
+    department: r.department,
+    hostCourseCode: r.hostCourseCode,
+    hostCourseName: r.hostCourseName,
+    hostEcts: r.hostEcts,
+    ostimCourseId: r.ostimCourseId,
+    ostimCourse: r.ostimCourse && { code: r.ostimCourse.code, name: r.ostimCourse.name, ects: r.ostimCourse.ects },
+    source: 'archive',
+    archiveDecision: r.decision,
+  });
+
+  const addToRequest = async (r) => {
+    const { items, added: wasAdded } = addPair(myRequest.items, toPair(r));
+    if (!wasAdded) return;
+    try {
+      const saved = await saveMyDraft({ ...myRequest, items });
+      setMyRequest(saved);
+      setAdded(`${r.hostCourseCode} → ${r.ostimCourse?.code ?? ''}`);
+    } catch (e) {
+      setError(e.message);
+    }
+  };
+
+  const canAdd = role === 'student' && myRequest && isEditable(myRequest);
 
   // Run the search whenever the URL changes (page open, Search, Clear, back button)
   const queryString = searchParams.toString();
@@ -108,6 +144,18 @@ export default function ArchiveSearchPage() {
 
       {error && <Alert color="red" mb="md" title="Search failed">{error}</Alert>}
 
+      {added && (
+        <Alert color="green" mb="md" withCloseButton onClose={() => setAdded(null)}>
+          Added {added} to your request. <Anchor component={Link} to="/student/request">Open my request</Anchor>
+        </Alert>
+      )}
+      {role === 'student' && myRequest && !isEditable(myRequest) && (
+        <Alert color="blue" mb="md">
+          Your request has already been sent, so results cannot be added to it.{' '}
+          <Anchor component={Link} to="/student/request">See its status</Anchor>
+        </Alert>
+      )}
+
       {loading && results === null && <Loader />}
 
       {results && results.length === 0 && (
@@ -143,6 +191,7 @@ export default function ArchiveSearchPage() {
                   <Table.Th>ECTS</Table.Th>
                   <Table.Th>Decision</Table.Th>
                   <Table.Th>Year</Table.Th>
+                  {canAdd && <Table.Th />}
                 </Table.Tr>
               </Table.Thead>
               <Table.Tbody>
@@ -163,6 +212,18 @@ export default function ArchiveSearchPage() {
                       </Badge>
                     </Table.Td>
                     <Table.Td style={{ whiteSpace: 'nowrap' }}>{r.academicYear}</Table.Td>
+                    {canAdd && (
+                      <Table.Td style={{ whiteSpace: 'nowrap' }}>
+                        {hasPair(myRequest.items, toPair(r)) ? (
+                          <Text size="xs" c="dimmed">In my request</Text>
+                        ) : (
+                          <Button size="compact-sm" variant="light" onClick={() => addToRequest(r)}
+                            aria-label={`Add ${r.hostCourseCode} to my request`}>
+                            Add to my request
+                          </Button>
+                        )}
+                      </Table.Td>
+                    )}
                   </Table.Tr>
                 ))}
               </Table.Tbody>
