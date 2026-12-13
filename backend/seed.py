@@ -1,5 +1,3 @@
-
-
 import json
 from pathlib import Path
 from datetime import datetime
@@ -10,7 +8,8 @@ from models import (
     Course,
     EquivalenceDecision,
     EquivalenceRequest,
-    RequestPair
+    RequestPair,
+    User,
 )
 
 
@@ -27,6 +26,7 @@ def seed():
     universities = load_json("universities.json")
     courses = load_json("courses.json")
     decisions = load_json("equivalence_decisions.json")
+    users = load_json("users.json")
 
     # Validate archive records
     for decision in decisions:
@@ -38,6 +38,11 @@ def seed():
                 decision["created_at"]
             )
 
+    # Validate user records
+    for user in users:
+        if user["role"] not in ("student", "coordinator"):
+            raise ValueError("Invalid user role.")
+
     db = SessionLocal()
 
     try:
@@ -47,6 +52,7 @@ def seed():
         db.query(EquivalenceDecision).delete()
         db.query(Course).delete()
         db.query(University).delete()
+        db.query(User).delete()
 
         # Insert universities
         for university in universities:
@@ -60,9 +66,15 @@ def seed():
 
         db.flush()
 
-           # Insert historical equivalence decisions
+        # Insert historical equivalence decisions
         for decision in decisions:
             db.add(EquivalenceDecision(**decision))
+
+        db.flush()
+
+        # Insert demo users (EDU-46: coordinator demo account)
+        for user in users:
+            db.add(User(**user))
 
         db.flush()
 
@@ -70,7 +82,8 @@ def seed():
         for table in (
             "universities",
             "courses",
-            "equivalence_decisions"
+            "equivalence_decisions",
+            "users",
         ):
             db.execute(text(f"""
                 SELECT setval(
@@ -85,6 +98,7 @@ def seed():
         print(f"Universities: {len(universities)}")
         print(f"Courses: {len(courses)}")
         print(f"Equivalence decisions: {len(decisions)}")
+        print(f"Users: {len(users)}")
 
     except Exception:
         db.rollback()
