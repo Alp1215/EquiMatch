@@ -1,5 +1,6 @@
-from fastapi import APIRouter, Depends, HTTPException, status
-from sqlalchemy.orm import Session
+from fastapi import APIRouter, Depends, HTTPException, Query, status
+from sqlalchemy import or_
+from sqlalchemy.orm import Session, aliased
 
 from database import get_db
 from models import University, Course, EquivalenceDecision
@@ -46,6 +47,60 @@ def build_response(
         note=record.note,
     )
 
+@router.get(
+    "",
+    response_model=list[EquivalenceResponse],
+)
+def search_equivalences(
+    q: str | None = Query(default=None),
+    university_id: int | None = Query(default=None),
+    department: str | None = Query(default=None),
+    decision: str | None = Query(default=None),
+    db: Session = Depends(get_db),
+):
+    host_course = aliased(Course)
+    ostim_course = aliased(Course)
+
+    query = (
+        db.query(EquivalenceDecision)
+        .join(host_course, EquivalenceDecision.source_course_id == host_course.id)
+        .join(ostim_course, EquivalenceDecision.target_course_id == ostim_course.id)
+    )
+
+    if q and q.strip():
+        pattern = f"%{q.strip()}%"
+        query = query.filter(
+            or_(
+                host_course.code.ilike(pattern),
+                host_course.name.ilike(pattern),
+                ostim_course.code.ilike(pattern),
+                ostim_course.name.ilike(pattern),
+            )
+        )
+
+    if university_id is not None:
+        query = query.filter(host_course.university_id == university_id)
+
+    if department and department.strip():
+        dept = department.strip()
+        query = query.filter(
+            or_(
+                host_course.department.ilike(dept),
+                ostim_course.department.ilike(dept),
+            )
+        )
+
+    if decision and decision.strip():
+        query = query.filter(
+            EquivalenceDecision.status == decision.strip().lower()
+        )
+
+    records = query.order_by(
+        EquivalenceDecision.academic_year.desc(),
+        EquivalenceDecision.id.desc(),
+    ).all()
+
+    return [build_response(record, db) for record in records]
 
 @router.post(
     "",

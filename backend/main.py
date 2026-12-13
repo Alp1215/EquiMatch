@@ -8,6 +8,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 from equivalence_routes import router as equivalence_router
 from database import get_db
+from lookup_routes import router as lookup_router
 
 app = FastAPI(
     title="EquiMatch API",
@@ -31,6 +32,8 @@ app.add_middleware(
 )
 
 app.include_router(ai_router)
+
+app.include_router(lookup_router)
 
 
 @app.get("/")
