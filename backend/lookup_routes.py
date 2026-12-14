@@ -24,7 +24,11 @@ def list_partner_universities(db: Session = Depends(get_db)):
 def list_departments(db: Session = Depends(get_db)):
     rows = (
         db.query(Course.department)
-        .filter(Course.department.isnot(None), Course.department != "")
+        .filter(
+            Course.department.isnot(None),
+            Course.department != "",
+            Course.department != "Unknown",
+        )
         .distinct()
         .order_by(Course.department.asc())
         .all()

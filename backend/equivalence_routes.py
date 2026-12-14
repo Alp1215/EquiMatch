@@ -1,5 +1,5 @@
 from fastapi import APIRouter, Depends, HTTPException, Query, status
-from sqlalchemy import or_
+from sqlalchemy import case, func, or_
 from sqlalchemy.orm import Session, aliased
 
 from database import get_db
@@ -11,6 +11,21 @@ from equivalence_schemas import (
     EquivalenceResponse,
     OstimCourseResponse,
 )
+
+
+UNKNOWN_DEPARTMENT = "Unknown"
+
+
+def effective_department(host_department: str | None, ostim_department: str | None) -> str:
+    """EDU-14: department shown and filtered in the archive.
+
+    Partner-university courses often have no real department ("Unknown"), so we
+    fall back to the OSTIM course's department, which is what students pick in
+    the Department filter.
+    """
+    if host_department and host_department.strip() and host_department != UNKNOWN_DEPARTMENT:
+        return host_department
+    return ostim_department or UNKNOWN_DEPARTMENT
 
 
 router = APIRouter(
@@ -32,7 +47,7 @@ def build_response(
     id=record.id,
     universityId=university.id,
     university=university.name,
-    department=host_course.department,
+    department=effective_department(host_course.department, ostim_course.department),
     hostCourseCode=host_course.code,
     hostCourseName=host_course.name,
     hostEcts=host_course.ects,
@@ -84,12 +99,18 @@ def search_equivalences(
 
     if department and department.strip():
         dept = department.strip()
-        query = query.filter(
-            or_(
-                host_course.department.ilike(dept),
-                ostim_course.department.ilike(dept),
-            )
+        # Match the same department the API returns (see effective_department),
+        # instead of "host OR OSTIM", which matched every record in the demo data.
+        dept_expr = case(
+            (
+                (host_course.department.is_(None))
+                | (func.trim(host_course.department) == "")
+                | (host_course.department == UNKNOWN_DEPARTMENT),
+                ostim_course.department,
+            ),
+            else_=host_course.department,
         )
+        query = query.filter(func.lower(dept_expr) == dept.lower())
 
     if decision and decision.strip():
         query = query.filter(

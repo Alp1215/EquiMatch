@@ -162,3 +162,58 @@ def test_search_includes_university_and_ostim_course_ids(client):
         assert isinstance(item["ostimCourseId"], int)
         assert isinstance(item["ostimCourse"]["id"], int)
         assert item["ostimCourseId"] == item["ostimCourse"]["id"]
+
+@pytest.fixture()
+def client_with_unknown_host(client):
+    """Adds a partner course with department "Unknown" (as in the demo data)."""
+    db = next(app.dependency_overrides[get_db]())
+    lublin = db.query(University).filter_by(name="Lublin University of Technology").one()
+    ostim_db = db.query(Course).filter_by(code="SENG 204").one()
+    host_unknown = Course(
+        university_id=lublin.id,
+        code="INF-999",
+        name="Data Mining",
+        department="Unknown",
+        ects=5.0,
+    )
+    db.add(host_unknown)
+    db.flush()
+    db.add(
+        EquivalenceDecision(
+            source_course_id=host_unknown.id,
+            target_course_id=ostim_db.id,
+            status="approved",
+            academic_year="2023-2024",
+        )
+    )
+    db.commit()
+    db.close()
+    return client
+
+
+def test_department_filter_does_not_match_every_record(client):
+    # EDU-14 UAT: "Software Engineering" used to return all records.
+    res = client.get("/api/equivalences", params={"department": "Software Engineering"})
+    assert res.status_code == 200
+    assert [r["hostCourseCode"] for r in res.json()] == ["INF-201"]
+
+    res_ce = client.get("/api/equivalences", params={"department": "Computer Engineering"})
+    assert [r["hostCourseCode"] for r in res_ce.json()] == ["ENG-410"]
+
+
+def test_unknown_host_department_falls_back_to_ostim_department(client_with_unknown_host):
+    client = client_with_unknown_host
+    all_rows = client.get("/api/equivalences").json()
+    row = next(r for r in all_rows if r["hostCourseCode"] == "INF-999")
+    assert row["department"] == "Software Engineering"
+
+    se = client.get("/api/equivalences", params={"department": "Software Engineering"}).json()
+    assert sorted(r["hostCourseCode"] for r in se) == ["INF-201", "INF-999"]
+
+    ce = client.get("/api/equivalences", params={"department": "Computer Engineering"}).json()
+    assert [r["hostCourseCode"] for r in ce] == ["ENG-410"]
+
+
+def test_lookup_departments_hides_unknown(client_with_unknown_host):
+    res = client_with_unknown_host.get("/api/departments")
+    assert res.json() == ["Computer Engineering", "Software Engineering"]
