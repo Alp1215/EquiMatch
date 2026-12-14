@@ -3,13 +3,18 @@
 // OSTİM courses with a similarity score and a side-by-side comparison (PO decision in EDU-38:
 // this screen also serves as the course comparison screen).
 // Suggestions are advisory only; the coordinator makes the final decision.
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
-  Alert, Badge, Button, Card, Container, Grid, Group, NumberInput, Paper, Progress,
-  Spoiler, Stack, Text, TextInput, Textarea, Title,
+  Alert, Anchor, Badge, Button, Card, Container, Grid, Group, NumberInput, Paper, Progress,
+  Select, Spoiler, Stack, Text, TextInput, Textarea, Title,
 } from '@mantine/core';
+import { Link } from 'react-router';
 import { useForm } from '@mantine/form';
 import { getAiSuggestions } from '../api/ai.js';
+import { getUniversities } from '../api/equivalences.js';
+import { getMyRequest, saveMyDraft } from '../api/requests.js';
+import { useRole } from '../auth/RoleContext.jsx';
+import { addPair, aiPairProblems, hasPair, isEditable, pairFromAiSuggestion } from '../utils/requestRules.js';
 
 // Thresholds calibrated with the real partner course data (EDU-56): correct matches
 // scored 0.20–0.26, unrelated courses stayed below 0.06.
@@ -23,7 +28,7 @@ function similarityLabel(score) {
   return { label: 'Possible match', color: 'blue' };
 }
 
-function SuggestionCard({ rank, suggestion, hostCourse }) {
+function SuggestionCard({ rank, suggestion, hostCourse, addState, onAdd }) {
   const { ostimCourse, similarity } = suggestion;
   const percent = Math.round(similarity * 100);
   const { label, color } = similarityLabel(similarity);
@@ -72,7 +77,21 @@ function SuggestionCard({ rank, suggestion, hostCourse }) {
         </Text>
       ) : null}
 
-      {/* EDU-70 (Hüseyin Mete): the shared "Add to my request" button goes here. */}
+      {/* EDU-70: add this suggestion to the student's request */}
+      {addState && (
+        <Group justify="flex-end" mt="sm">
+          {addState.inRequest ? (
+            <Text size="sm" c="dimmed">In my request</Text>
+          ) : addState.missing.length > 0 ? (
+            <Text size="sm" c="dimmed">To add this pair, also fill in: {addState.missing.join(', ')}.</Text>
+          ) : (
+            <Button size="compact-sm" variant="light" onClick={onAdd}
+              aria-label={`Add ${ostimCourse.code} to my request`}>
+              Add to my request
+            </Button>
+          )}
+        </Group>
+      )}
     </Card>
   );
 }
@@ -82,10 +101,44 @@ export default function AiSuggestionsPage() {
   const [submitted, setSubmitted] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
+  // EDU-70: students can add a suggestion straight to their request
+  const { role } = useRole();
+  const [universities, setUniversities] = useState([]);
+  const [myRequest, setMyRequest] = useState(null);
+  const [added, setAdded] = useState(null);
+
+  useEffect(() => {
+    if (role !== 'student') return;
+    getUniversities().then(setUniversities).catch((e) => setError(e.message));
+    getMyRequest().then(setMyRequest).catch((e) => setError(e.message));
+  }, [role]);
+
+  const canAdd = role === 'student' && myRequest && isEditable(myRequest);
+
+  const addSuggestion = async (suggestion) => {
+    const university = universities.find((u) => String(u.id) === String(submitted.universityId));
+    const pair = pairFromAiSuggestion(submitted, suggestion, university?.name);
+    const { items, added: wasAdded } = addPair(myRequest.items, pair);
+    if (!wasAdded) return;
+    try {
+      const saved = await saveMyDraft({ ...myRequest, items });
+      setMyRequest(saved);
+      setAdded(`${pair.hostCourseCode} → ${pair.ostimCourse.code}`);
+    } catch (e) {
+      setError(e.message);
+    }
+  };
+
+  const addStateFor = (suggestion) => {
+    if (!canAdd || !submitted) return null;
+    const missing = aiPairProblems(submitted);
+    const inRequest = missing.length === 0 && hasPair(myRequest.items, pairFromAiSuggestion(submitted, suggestion));
+    return { missing, inRequest };
+  };
 
   const form = useForm({
     mode: 'controlled',
-    initialValues: { hostCourseName: '', hostEcts: '', description: '', learningOutcomes: '' },
+    initialValues: { universityId: null, hostCourseCode: '', hostCourseName: '', hostEcts: '', description: '', learningOutcomes: '' },
     validate: {
       hostCourseName: (v) => (v.trim() ? null : 'Course name is required'),
       description: (v) => (v.trim() ? null : 'Paste the course description from the partner university'),
@@ -121,6 +174,19 @@ export default function AiSuggestionsPage() {
       <Paper withBorder p="lg" radius="md" mb="lg">
         <form onSubmit={form.onSubmit(submit)}>
           <Stack>
+            {role === 'student' && (
+              <Grid>
+                <Grid.Col span={{ base: 12, sm: 8 }}>
+                  <Select label="Partner university" searchable clearable
+                    description="Needed only to add a suggestion to your request"
+                    data={universities.map((u) => ({ value: String(u.id), label: u.name }))}
+                    {...form.getInputProps('universityId')} />
+                </Grid.Col>
+                <Grid.Col span={{ base: 12, sm: 4 }}>
+                  <TextInput label="Course code" placeholder="e.g. E018" {...form.getInputProps('hostCourseCode')} />
+                </Grid.Col>
+              </Grid>
+            )}
             <Grid>
               <Grid.Col span={{ base: 12, sm: 8 }}>
                 <TextInput withAsterisk label="Partner course name" placeholder="e.g. Software Quality Assurance" {...form.getInputProps('hostCourseName')} />
@@ -139,6 +205,20 @@ export default function AiSuggestionsPage() {
       </Paper>
 
       {error && <Alert color="red" title="Could not get suggestions" mb="md">{error}</Alert>}
+
+      {role === 'student' && myRequest && !isEditable(myRequest) && (
+        <Alert color="blue" variant="light" mb="md">
+          Your request has already been sent, so suggestions cannot be added to it.{' '}
+          <Anchor component={Link} to="/student/request">See its status</Anchor>
+        </Alert>
+      )}
+
+      {added && (
+        <Alert color="green" variant="light" mb="md" withCloseButton onClose={() => setAdded(null)}>
+          Added {added} to your request.{' '}
+          <Anchor component={Link} to="/student/request">Open my request</Anchor>
+        </Alert>
+      )}
 
       {result && !result.enoughInfo && (
         <Alert color="yellow" title="Not enough information">
@@ -164,7 +244,8 @@ export default function AiSuggestionsPage() {
             <Text c="dimmed">No OSTİM courses are available to compare yet.</Text>
           ) : (
             result.suggestions.map((s, i) => (
-              <SuggestionCard key={s.ostimCourse.id} rank={i + 1} suggestion={s} hostCourse={submitted} />
+              <SuggestionCard key={s.ostimCourse.id} rank={i + 1} suggestion={s} hostCourse={submitted}
+                addState={addStateFor(s)} onAdd={() => addSuggestion(s)} />
             ))
           )}
         </Stack>
