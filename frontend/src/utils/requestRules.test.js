@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   academicYearOf, addPair, archiveRecordsFrom, decisionProblems, ectsDiffers,
-  isEditable, removePair, samePair, submitProblems,
+  aiPairProblems, isEditable, pairFromAiSuggestion, removePair, samePair, submitProblems,
 } from './requestRules.js';
 
 const pair = { universityId: 1, hostCourseCode: 'eic0045', hostCourseName: 'Data Mining', hostEcts: 6, ostimCourseId: 1, ostimCourse: { ects: 6 } };
@@ -80,5 +80,33 @@ describe('EDU-27 decision rules', () => {
   it('works out the academic year', () => {
     expect(academicYearOf(new Date(2026, 11, 12))).toBe('2026-2027');
     expect(academicYearOf(new Date(2027, 2, 1))).toBe('2026-2027');
+  });
+});
+
+describe('EDU-70 add from AI suggestions', () => {
+  const host = { universityId: '2', hostCourseCode: ' inf-201 ', hostCourseName: 'Relational Databases ', hostEcts: 6 };
+  const suggestion = { ostimCourse: { id: 7, code: 'SENG 204', name: 'Database Systems', ects: 6 }, similarity: 0.24 };
+
+  it('lists what the form still needs', () => {
+    expect(aiPairProblems({ hostCourseName: 'X' })).toEqual(['partner university', 'course code', 'ECTS']);
+    expect(aiPairProblems(host)).toEqual([]);
+  });
+
+  it('builds a request item the request API accepts', () => {
+    const pair = pairFromAiSuggestion(host, suggestion, 'Lublin University of Technology');
+    expect(pair).toMatchObject({
+      universityId: 2,
+      hostCourseCode: 'INF-201',
+      hostCourseName: 'Relational Databases',
+      hostEcts: 6,
+      ostimCourseId: 7,
+      source: 'manual',
+    });
+  });
+
+  it('is treated as the same pair as an archive item with the same courses', () => {
+    const pair = pairFromAiSuggestion(host, suggestion, 'Lublin');
+    const archive = { universityId: 2, hostCourseCode: 'INF-201', ostimCourseId: 7 };
+    expect(addPair([{ ...archive, id: 1 }], pair).added).toBe(false);
   });
 });

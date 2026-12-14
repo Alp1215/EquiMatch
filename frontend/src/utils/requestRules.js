@@ -87,3 +87,29 @@ export function academicYearOf(date = new Date()) {
   const y = date.getFullYear();
   return date.getMonth() >= 8 ? `${y}-${y + 1}` : `${y - 1}-${y}`;
 }
+
+// EDU-70: what the AI suggestions form still needs before a suggestion can be
+// added to the request (the request API needs university, host code and ECTS).
+export function aiPairProblems(hostCourse) {
+  const problems = [];
+  if (!hostCourse?.universityId) problems.push('partner university');
+  if (!String(hostCourse?.hostCourseCode ?? '').trim()) problems.push('course code');
+  if (!(Number(hostCourse?.hostEcts) > 0)) problems.push('ECTS');
+  return problems;
+}
+
+// EDU-70: request item built from the AI form and one suggested OSTİM course.
+export function pairFromAiSuggestion(hostCourse, suggestion, universityName) {
+  const { ostimCourse, similarity } = suggestion;
+  return {
+    universityId: Number(hostCourse.universityId),
+    university: universityName,
+    hostCourseCode: String(hostCourse.hostCourseCode).trim().toUpperCase(),
+    hostCourseName: String(hostCourse.hostCourseName).trim(),
+    hostEcts: Number(hostCourse.hostEcts),
+    ostimCourseId: ostimCourse.id,
+    ostimCourse: { id: ostimCourse.id, code: ostimCourse.code, name: ostimCourse.name, ects: ostimCourse.ects },
+    source: 'manual',
+    aiSimilarity: similarity,
+  };
+}
