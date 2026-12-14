@@ -44,6 +44,7 @@ class EquivalenceUpdate(EquivalenceCreate):
 
 
 class OstimCourseResponse(BaseModel):
+    id: int
     code: str
     name: str
     ects: float
@@ -51,11 +52,13 @@ class OstimCourseResponse(BaseModel):
 
 class EquivalenceResponse(BaseModel):
     id: int
+    universityId: int
     university: str
     department: str
     hostCourseCode: str
     hostCourseName: str
     hostEcts: float
+    ostimCourseId: int
     ostimCourse: OstimCourseResponse
     decision: Literal["approved", "rejected"]
     academicYear: str
